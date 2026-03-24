@@ -5,13 +5,13 @@ PHASE 1
 
     main.go [X] (ouvrire le server + créer la route "/")
 
-    Homepage ( ) (créer un premier visuelle simple de la page d'acceuil + ajouter le boutton : "Se connecter") /templates
+    Homepage ( ) (créer un premier visuelle simple de la page d'acceuil + ajouter le boutton : "Se connecter") html : /templates fonction HomePage : /internal/http
 
 PHASE 2
 
     err.go [ ] (contient une fonction qui permet de redirect l'utilisateur vers une page d'erreur)
 
-    err.html ( ) (faire un template html qui prend 2 varriable : num (404) commentaire) /templates
+    err.html ( ) (faire un template html qui prend 2 variables : num (404) commentaire) /templates
 
 PHASE 3
 
