@@ -3,7 +3,7 @@ Charles()
 
 PHASE 1
 
-    main.go [ ] (ouvrire le server + créer la route "/")
+    main.go [X] (ouvrire le server + créer la route "/")
 
     Homepage ( ) (créer un premier visuelle simple de la page d'acceuil + ajouter le boutton : "Se connecter") /templates
 
