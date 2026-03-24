@@ -1,0 +1,64 @@
+Anthony[]
+Charles()
+
+PHASE 1
+
+    main.go [ ] (ouvrire le server + créer la route "/")
+
+    Homepage ( ) (créer un premier visuelle simple de la page d'acceuil + ajouter le boutton : "Se connecter") /templates
+
+PHASE 2
+
+    err.go [ ] (contient une fonction qui permet de redirect l'utilisateur vers une page d'erreur)
+
+    err.html ( ) (faire un template html qui prend 2 varriable : num (404) commentaire) /templates
+
+PHASE 3
+
+    Création des tables [ ] (dans schema.sql)
+
+    Création de la database [ ] (faire une fonction qui retourn le lien vers la base de donné)
+
+    Initialisé la Base de donné ( ) (récupéré le contenu de schema.sql et l'executé dans forum.db) /internal /db
+
+PHASE 4
+
+    créer la page Register ( ) (balise a => /Register) /templates
+
+    géré le backend de Register ( ) (HandleFunc /Register ... dans le main puis créer le dossier register.go) /internal /http
+
+    créer la page Login [ ]
+
+    géré le backend de Login [ ]
+
+    Géré l'Auth [ ] (session + cookie)
+
+PHASE 5
+
+    Création de la page post [ ] /template
+
+    Post.go [ ]
+
+    Catégorie ( ) (Ajouté la possibilité de créer un post dans la page html) /template post.html
+
+    Catégorie.go ( )  ( faire le backend h.DB.Exec(``)... ) /internal /catégories
+
+    Commentaire ( ) (dans la page post ajouter la parite commentaire front et back) /internal /http
+
+PHASE 6
+
+    Like Post [ ]
+
+    Like Com ( ) (ajouter un boutton like et créer une table comment) /internal categories.go
+
+PHASE 7 
+
+    filtre ( )
+
+PHASE 8
+
+    test [ ]
+
+PHASE 9
+
+    docker ( )
