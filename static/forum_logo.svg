@@ -1,0 +1,35 @@
+<svg width="100%" viewBox="0 0 280 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .bg-pill { fill: #3C3489; }
+        .forum-title { fill: #EEEDFE; }
+        .forum-tagline { fill: #AFA9EC; }
+        .bubble-fill { fill: #26215C; stroke: #7F77DD; }
+        .bubble-tail { fill: #26215C; }
+        .icon-stroke { stroke: #AFA9EC; }
+      }
+      @media (prefers-color-scheme: light) {
+        .bg-pill { fill: #EEEDFE; }
+        .forum-title { fill: #26215C; }
+        .forum-tagline { fill: #534AB7; }
+        .bubble-fill { fill: #fff; stroke: #AFA9EC; }
+        .bubble-tail { fill: #fff; }
+        .icon-stroke { stroke: #7F77DD; }
+      }
+    </style>
+  </defs>
+
+  <rect class="bg-pill" x="4" y="4" width="272" height="62" rx="14"/>
+
+  <rect class="bubble-fill" x="20" y="13" width="34" height="24" rx="6" stroke-width="1.2"/>
+  <polygon class="bubble-tail" points="28,37 36,37 30,45"/>
+  <rect class="bubble-fill" x="44" y="25" width="22" height="16" rx="5" stroke-width="1"/>
+  <polygon class="bubble-tail" points="54,41 62,41 56,47"/>
+  <line x1="27" y1="22" x2="45" y2="22" class="icon-stroke" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="27" y1="27" x2="39" y2="27" class="icon-stroke" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="49" y1="31" x2="61" y2="31" class="icon-stroke" stroke-width="1" stroke-linecap="round"/>
+
+  <text class="forum-title" x="80" y="28" font-family="'Anthropic Sans', sans-serif" font-size="18" font-weight="500" dominant-baseline="central">Le Forum</text>
+  <text class="forum-tagline" x="80" y="50" font-family="'Anthropic Sans', sans-serif" font-size="11" font-weight="400" dominant-baseline="central">Bienvenue · Discutez · Partagez</text>
+</svg>
