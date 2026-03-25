@@ -5,7 +5,7 @@ PHASE 1
 
     main.go [X] (ouvrire le server + créer la route "/")
 
-    Homepage ( ) (créer un premier visuelle simple de la page d'acceuil + ajouter le boutton : "Se connecter") html : /templates fonction HomePage : /internal/http
+    Homepage (X) (créer un premier visuelle simple de la page d'acceuil + ajouter le boutton : "Se connecter") html : /templates fonction HomePage : /internal/http
 
 PHASE 2
 

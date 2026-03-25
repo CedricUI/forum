@@ -14,8 +14,15 @@ cmd/
 internal/
   db/
   http/
+    homepage.go
   models/
 templates/
+  errors/
+  home.html
 static/
   css/
 database/
+docs/
+  Commande.md
+  task.md
+README.md

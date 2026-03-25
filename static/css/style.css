@@ -1,0 +1,48 @@
+/* Container */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centre le home */
+    position: relative;
+    margin-top: 40px;
+}
+
+/* Base bouton */
+.btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: Arial;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Bouton home (centre) */
+.home {
+    width: 120px;
+    height: 120px;
+    background-color: #ddd; /* temporaire */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Quand ça deviendra une image */
+.home img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Bouton login */
+.login {
+    background-color: #7a057e;
+    color: white;
+    margin-left: 40px; /* espace avec home */
+    position: absolute;
+    right: 0;
+}
+
+.login:hover {
+    background-color: #ae0fb3;
+}

@@ -4,17 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forum</title>
-  <link rel="stylesheet" href="/static/css/style.css">">
+  <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-    {{if .LoggedIn}}
-      <span class="btn ghost">{{.Username}}</span>
-      <form method="post" action="/logout">
-        <button class="btn primary" type="submit">Se déconnecter</button>
-      </form>
-    {{else}}
-      <a class="btn ghost" href="/login">Login</a>
-      <a class="btn primary" href="/register">S'inscrire</a>
-    {{end}}
+
+<div class="header">
+    <a class="btn home" href="/">Accueil</a>
+    <a class="btn login" href="/login">Login</a>
+</div>
+
 </body>
 </html>
