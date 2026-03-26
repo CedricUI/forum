@@ -14,8 +14,10 @@ cmd/
 internal/
   db/
   http/
+    error.go
     homepage.go
   models/
+    err.go
 templates/
   errors/
   home.html
@@ -26,3 +28,9 @@ docs/
   Commande.md
   task.md
 README.md
+
+PHASE 2
+
+création de la page dérreure globla
+
+pour l'utilisé appelé la fonctiond depuis un fichier dans http : handleerr(w, "numéro de l'erreur", "Commentaire")

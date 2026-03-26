@@ -9,7 +9,7 @@ PHASE 1
 
 PHASE 2
 
-    err.go [ ] (contient une fonction qui permet de redirect l'utilisateur vers une page d'erreur)
+    err.go [X] (contient une fonction qui permet de redirect l'utilisateur vers une page d'erreur)
 
     err.html ( ) (faire un template html qui prend 2 variables : num (404) commentaire) /templates
 

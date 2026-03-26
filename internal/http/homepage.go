@@ -16,11 +16,11 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
     tmpl, err := template.ParseFiles("./templates/home.html")
     if err != nil {
-        http.Error(w, "Erreur de template", http.StatusInternalServerError)
+        handleerr(w, 500, "Erreur de template")
         return
     }
     if err := tmpl.Execute(w, data); err != nil {
-        http.Error(w, "Erreur lors du rendu", http.StatusInternalServerError)
+        handleerr(w, 500, "Erreur lors du rendu")
         return
     }
 }
