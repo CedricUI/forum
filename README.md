@@ -13,13 +13,14 @@ cmd/
     main.go
 internal/
   db/
-  http/
+  handlers/
     error.go
     homepage.go
   models/
     err.go
 templates/
   errors/
+    err.html
   home.html
 static/
   css/
@@ -34,3 +35,6 @@ PHASE 2
 création de la page dérreure globla
 
 pour l'utilisé appelé la fonctiond depuis un fichier dans http : handleerr(w, "numéro de l'erreur", "Commentaire")
+
+le dossier http a été changer en handlers
+

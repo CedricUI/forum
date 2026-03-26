@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 	"net/http"
-	my "forum/internal/http"
+	my "forum/internal/handlers"
 )
 
 func main() {
