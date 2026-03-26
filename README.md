@@ -13,6 +13,7 @@ cmd/
     main.go
 internal/
   db/
+    db.go
   handlers/
     error.go
     homepage.go
@@ -25,6 +26,7 @@ templates/
 static/
   css/
 database/
+  schema.sql
 docs/
   Commande.md
   task.md
@@ -38,3 +40,10 @@ pour l'utilisé appelé la fonctiond depuis un fichier dans http : handleerr(w, 
 
 le dossier http a été changer en handlers
 
+PHASE 3
+
+Création des schema sql + récupération du lien dans le main via forum/internal/db db.go
+
+go get github.com/mattn/go-sqlite3
+
+go mod tidy

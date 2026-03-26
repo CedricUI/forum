@@ -15,9 +15,9 @@ PHASE 2
 
 PHASE 3
 
-    Création des tables [ ] (dans schema.sql)
+    Création des tables [X] (dans schema.sql)
 
-    Création de la database [ ] (faire une fonction qui retourn le lien vers la base de donné)
+    Création de la database [X] (faire une fonction qui retourn le lien vers la base de donné)
 
     Initialisé la Base de donné ( ) (récupéré le contenu de schema.sql et l'executé dans forum.db) /internal /db
 
