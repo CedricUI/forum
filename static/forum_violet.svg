@@ -2,25 +2,23 @@
   <defs>
     <style>
       @media (prefers-color-scheme: dark) {
-        .bg-pill { fill: #3C3489; }
-        .forum-title { fill: #EEEDFE; }
-        .forum-tagline { fill: #AFA9EC; }
-        .bubble-fill { fill: #26215C; stroke: #7F77DD; }
-        .bubble-tail { fill: #26215C; }
-        .icon-stroke { stroke: #AFA9EC; }
+        .forum-title { fill: #f9e0fa; }
+        .forum-tagline { fill: #e0a0e2; }
+        .bubble-fill { fill: #7a0a7d; stroke: #e0a0e2; }
+        .bubble-tail { fill: #7a0a7d; }
+        .icon-stroke { stroke: #e0a0e2; }
       }
       @media (prefers-color-scheme: light) {
-        .bg-pill { fill: #EEEDFE; }
-        .forum-title { fill: #26215C; }
-        .forum-tagline { fill: #534AB7; }
-        .bubble-fill { fill: #fff; stroke: #AFA9EC; }
-        .bubble-tail { fill: #fff; }
-        .icon-stroke { stroke: #7F77DD; }
+        .forum-title { fill: #fff; }
+        .forum-tagline { fill: #f5c6f6; }
+        .bubble-fill { fill: #c412c8; stroke: #f5c6f6; }
+        .bubble-tail { fill: #c412c8; }
+        .icon-stroke { stroke: #f5c6f6; }
       }
     </style>
   </defs>
 
-  <rect class="bg-pill" x="4" y="4" width="272" height="62" rx="14"/>
+  <rect fill="#ae0fb3" x="4" y="4" width="272" height="62" rx="14"/>
 
   <rect class="bubble-fill" x="20" y="13" width="34" height="24" rx="6" stroke-width="1.2"/>
   <polygon class="bubble-tail" points="28,37 36,37 30,45"/>

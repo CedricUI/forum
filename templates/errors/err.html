@@ -9,13 +9,15 @@
 <body>
 
   <div class="header">
-    <a class="btn home" href="/">Accueil</a>
-    <a class="btn login" href="/login">Login</a>
+    <a href="/">
+    <img src="/static/forum_violet.svg" alt="Le Forum" style="height: 70px; width: auto;">
+    </a>
   </div>
 
   <main>
     <h1 class="error-title">Erreur {{.Nbr}}</h1>
     <p class="error-message">{{.Msg}}</p>
+    <a class="error-message-link" href="/">Retour à l'accueil</a>
   </main>
 
 </body>

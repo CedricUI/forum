@@ -67,9 +67,25 @@
 }
 
 .error-title {
+    color: #ae0fb3;
+    font-size: 63px;
+    text-align: center
+}
+
+.error-message {
     color: red;
     font-size: 32px;
-    text-align: center
+    text-align: center;
+    margin-top: 50px;
+}
+
+.error-message-link {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    color: red;
+    text-decoration: none;
+    font-size: 18px;
 }
 
 body {

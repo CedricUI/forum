@@ -10,6 +10,11 @@ type HomeDataPage struct {
 }
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
+    if r.URL.Path != "/" {
+        handleerr(w, 404, "Page non trouvée")
+        return
+    }
+    
     data := HomeDataPage {
         Test: "",
     }
