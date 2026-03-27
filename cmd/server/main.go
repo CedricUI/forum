@@ -17,6 +17,8 @@ func main() {
     }
     defer database.Close()
 
+	db.InitDB(database)
+
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 	
 	http.HandleFunc("/", my.HomeHandler)
