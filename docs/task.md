@@ -19,7 +19,7 @@ PHASE 3
 
     Création de la database [X] (faire une fonction qui retourn le lien vers la base de donné)
 
-    Initialisé la Base de donné ( ) (récupéré le contenu de schema.sql et l'executé dans forum.db) /internal /db
+    Initialisé la Base de donné (X) (récupéré le contenu de schema.sql et l'executé dans forum.db) /internal /db
 
 PHASE 4
 
