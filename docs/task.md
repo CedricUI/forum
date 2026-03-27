@@ -3,7 +3,7 @@ Charles()
 
 PHASE 1
 
-    main.go [X] (ouvrire le server + créer la route "/")
+    main.go [X] (ouvrir le server + créer la route "/")
 
     Homepage (X) (créer un premier visuelle simple de la page d'acceuil + ajouter le boutton : "Se connecter") html : /templates fonction HomePage : /internal/http
 
@@ -19,13 +19,13 @@ PHASE 3
 
     Création de la database [X] (faire une fonction qui retourn le lien vers la base de donné)
 
-    Initialisé la Base de donné (X) (récupéré le contenu de schema.sql et l'executé dans forum.db) /internal /db
+    Initialisé la Base de données (X) (récupéré le contenu de schema.sql et l'executé dans forum.db) /internal /db
 
 PHASE 4
 
-    créer la page Register ( ) (balise a => /Register) /templates
+    créer la page Register (X) (balise a => /Register) /templates
 
-    géré le backend de Register ( ) (HandleFunc /Register ... dans le main puis créer le dossier register.go) /internal /http
+    gérer le backend de Register (X) (HandleFunc /Register ... dans le main puis créer le dossier register.go) /internal /http
 
     créer la page Login [ ]
 

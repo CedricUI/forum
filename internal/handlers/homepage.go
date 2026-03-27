@@ -9,12 +9,12 @@ type HomeDataPage struct {
 	Test    string
 }
 
-func HomeHandler(w http.ResponseWriter, r *http.Request) {
+func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
     if r.URL.Path != "/" {
         handleerr(w, 404, "Page non trouvée")
         return
     }
-    
+
     data := HomeDataPage {
         Test: "",
     }

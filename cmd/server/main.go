@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/http"
 	"log"
-
 	"forum/internal/db"
 	my "forum/internal/handlers"
 )
@@ -18,11 +17,13 @@ func main() {
     defer database.Close()
 
 	db.InitDB(database)
+	
+	handlers := my.NewHandlers(database)
 
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
-	
-	http.HandleFunc("/", my.HomeHandler)
+	http.HandleFunc("/", handlers.HomeHandler)
+	http.HandleFunc("/register", handlers.HandleRegister)
 
-	fmt.Println("Serveur démarré sur http://localhost:8080")
+	fmt.Println("Serveur démarré sur l'adresse http://localhost:8080")
 	http.ListenAndServe(":8080", nil)
 }

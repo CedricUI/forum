@@ -1,59 +1,195 @@
-/* Container */
+/* Reset simple */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #111111 0%, #181818 100%);
+    color: #e4e4e4;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Liens */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Header */
 .header {
     display: flex;
     align-items: center;
-    justify-content: center; 
+    justify-content: center;
     position: relative;
-    margin-top: 40px;
+    padding: 24px 32px;
+    background-color: #1a1a1a;
+    border-bottom: 1px solid #7a057e;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
-/* Base bouton */
-.btn {
-    padding: 12px 25px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-family: Arial;
+.header img {
+    display: block;
+    height: 70px;
+    width: auto;
+}
+
+/* Boutons généraux */
+.btn,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
     font-weight: bold;
-    transition: 0.3s;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
 
-/* Bouton home (centre) */
-.home {
-    width: 120px;
-    height: 120px;
-    background-color: #ddd; /* temporaire */
+/* Bouton login */
+.login {
+    position: absolute;
+    right: 32px;
+    background-color: #7a057e;
+    color: #ffffff;
+}
+
+.login:hover {
+    background-color: #a30dad;
+    box-shadow: 0 0 12px rgba(163, 13, 173, 0.45);
+    transform: translateY(-1px);
+}
+
+/* Main */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+/* Zone auth */
+.auth-wrap {
+    min-height: calc(100vh - 130px);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Quand ça deviendra une image */
-.home img {
+/* Carte formulaire */
+.auth-card {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    max-width: 460px;
+    background: #1b1b1b;
+    border: 1px solid rgba(122, 5, 126, 0.45);
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-/* Bouton login */
-.login {
-    background-color: #7a057e;
-    color: white;
-    position: absolute;
-    right: 20px;
+.auth-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 20px;
 }
 
-.login:hover {
-    background-color: #ae0fb3;
+/* Groupes de champs */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
 }
 
+.form-group label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ae0fb3;;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    background-color: #111111;
+    color: #f2f2f2;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.form-group input::placeholder {
+    color: #8b8b8b;
+}
+
+.form-group input:focus {
+    border-color: #a30dad;
+    box-shadow: 0 0 0 3px #a30dad;
+    background-color: #151515;
+}
+
+/* Bouton principal */
+.btn-primary {
+    width: 100%;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #7a057e, #a30dad);
+    color: #ffffff;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 14px rgba(163, 13, 173, 0.4);
+}
+
+/* Messages d'erreur */
+.error-title {
+    color: #c84bff;
+    font-size: 56px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.error-message {
+    color: #bd0000;
+    font-size: 18px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.error-message-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    color: #bd0000;
+    font-size: 18px;
+}
+
+.error-message-link:hover {
+    text-decoration: underline;
+}
+
+/* Boutons header supplémentaires si tu les utilises encore */
 .hdr {
     background-color: #7a057e;
     color: white;
     margin-right: 15px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .hdr:hover {
     background-color: #ae0fb3;
+    box-shadow: 0 0 10px rgba(174, 15, 179, 0.4);
 }
 
 .hdr:first-child {
@@ -66,79 +202,41 @@
     left: 170px;
 }
 
-.error-title {
-    color: #ae0fb3;
-    font-size: 63px;
-    text-align: center
-}
+/* Responsive */
+@media (max-width: 600px) {
+    .header {
+        padding: 20px 16px;
+    }
 
-.error-message {
-    color: red;
-    font-size: 32px;
-    text-align: center;
-    margin-top: 50px;
-}
+    .header img {
+        height: 56px;
+    }
 
-.error-message-link {
-    display: block;
-    text-align: center;
-    margin-top: 30px;
-    color: red;
-    text-decoration: none;
-    font-size: 18px;
-}
+    .login {
+        right: 16px;
+        padding: 10px 16px;
+        font-size: 14px;
+    }
 
-body {
-    background-color: #111;
-}
+    .container {
+        padding: 30px 14px;
+    }
 
-body {
-    background-color: #121212;
-    color: #e4e4e4;
-    margin: 0;
-    font-family: Arial, sans-serif;
-}
+    .auth-title {
+        text-align: center;
+        font-size: 28px;
+    }
 
-/* Header */
-.header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    padding: 20px;
-    background-color: #1a1a1a;
-    border-bottom: 1px solid #7a057e;
-}
+    .auth-card {
+        padding: 24px 18px;
+        border-radius: 14px;
+    }
 
-/* Base bouton */
-.bouton {
-    padding: 12px 25px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
+    .form-group input {
+        padding: 12px 13px;
+    }
 
-/* Home */
-.home {
-    width: 120px;
-    height: 120px;
-    background: linear-gradient(145deg,#1a1a1a,#222);
-    border: 1px solid #7a057e;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Login */
-.login {
-    background-color: #7a057e;
-    color: white;
-    position: absolute;
-    right: 40px;
-}
-
-.login:hover {
-    background-color: #ae0fb3;
-    box-shadow: 0 0 10px #ae0fb3;
+    .btn-primary {
+        padding: 13px;
+    }
 }
