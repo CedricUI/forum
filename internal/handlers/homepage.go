@@ -5,9 +5,6 @@ import (
 	"net/http"
 )
 
-type HomeDataPage struct {
-	Test    string
-}
 
 func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
     if r.URL.Path != "/" {
@@ -15,8 +12,8 @@ func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
         return
     }
 
-    data := HomeDataPage {
-        Test: "",
+    data := map[string]interface{}{
+       "User" : h.GetUserFromSession(r),
     }
 
     tmpl, err := template.ParseFiles("./templates/home.html")

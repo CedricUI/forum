@@ -17,11 +17,15 @@ internal/
   handlers/
     error.go
     finddb.go
+    getuser.go
     homepage.go
     login.go
+    logout.go
     register.go
   models/
     err.go
+    logindata.go
+    user.go
 templates/
   errors/
     err.html
@@ -30,6 +34,8 @@ templates/
   register.html
 static/
   css/
+    style.css
+  foum_violet.svg
 database/
   schema.sql
 docs/
@@ -52,3 +58,9 @@ Création des schema sql + récupération du lien dans le main via forum/interna
 go get github.com/mattn/go-sqlite3
 
 go mod tidy
+
+PHASE 4
+
+création de copmte
+
+déconexion

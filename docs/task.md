@@ -31,7 +31,7 @@ PHASE 4
 
     géré le backend de Login [X]
 
-    Géré l'Auth [ ] (session + cookie)
+    Géré l'Auth [X] (session + cookie)
 
 PHASE 5
 

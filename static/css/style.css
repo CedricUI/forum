@@ -92,6 +92,13 @@ a{color:inherit;text-decoration:none}
   transform:translateY(-1px);
 }
 
+.User{
+  right:32px;
+  background-color:var(--accent-1);
+  color:#fff;
+  border-radius:var(--radius-md);
+}
+
 /* Container principal */
 .container{
   width:100%;

@@ -16,7 +16,12 @@
                 style="height:70px;width:auto;"
             >
         </a>
-        <a class="btn login" href="/login">Login</a>
+        {{ if .User}}
+            <span class="btn User">Je crois que t => {{ .User.Username }}</span>
+            <a class="btn login" href="/logout">Logout</a>
+        {{ else }}
+            <a class="btn login" href="/login">Login</a>
+        {{ end }}
     </div>
 
 </body>

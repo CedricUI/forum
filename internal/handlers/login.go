@@ -5,6 +5,8 @@ import (
 	"html/template"
 	"golang.org/x/crypto/bcrypt"
 	"forum/internal/models"
+	"time"
+	"github.com/google/uuid"
 
 )
 
@@ -23,14 +25,12 @@ func (h *Handler) HandleLogin(w http.ResponseWriter, r *http.Request){
 
 		email := r.FormValue("email")
 		password := r.FormValue("password")
-
-		var enteremail string
 		var enterpassword string
-
+		var userID int
 
 		err := h.DB.QueryRow(`
-			SELECT email, password_hash FROM users WHERE email = ?
-		`, email).Scan(&enteremail, &enterpassword)
+			SELECT id, password_hash  FROM users WHERE email = ?
+		`, email).Scan(&userID, &enterpassword)
 
 		if err != nil {
 			data.Mail = "c'est quoi ton email de merde"
@@ -42,7 +42,25 @@ func (h *Handler) HandleLogin(w http.ResponseWriter, r *http.Request){
 			log = false
 		}
 
+
 		if log {
+
+			sessionID := uuid.New().String()
+			expires := time.Now().Add(24 * time.Hour)
+
+			http.SetCookie(w, &http.Cookie{
+			Name:     "session_id",
+			Value:    sessionID,
+			Expires:  expires,
+			HttpOnly: true,
+			Path:     "/",
+    		})
+
+			_, err = h.DB.Exec(`
+        	INSERT INTO sessions (id, user_id, expires_at)
+        	VALUES (?, ?, ?)
+    		`, sessionID, userID, expires)
+
 			http.Redirect(w, r, "/", http.StatusSeeOther)
 			return
 		}
