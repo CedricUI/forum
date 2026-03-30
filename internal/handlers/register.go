@@ -1,9 +1,12 @@
 package handlers
 
 import (
+	"errors"
 	"html/template"
 	"net/http"
 	"net/mail"
+	"strings"
+
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -53,14 +56,20 @@ func (h *Handler) HandleRegister(w http.ResponseWriter, r *http.Request) {
 		}
 
 		if verif {
-			InsertUserErr := h.InsertUser(username, email, password)
-			if InsertUserErr != nil {
-				handleerr(w, http.StatusInternalServerError, "Erreur lors de l'inscription")
+			insertUserErr := h.InsertUser(username, email, password)
+			if insertUserErr != nil {
+				if insertUserErr.Error() == "email_exists" {
+					data.Mail = "Cet email est déjà utilisé"
+				} else if insertUserErr.Error() == "username_exists" {
+					data.User = "Ce nom d'utilisateur est déjà pris"
+				} else {
+					handleerr(w, http.StatusInternalServerError, "Erreur lors de l'inscription")
+					return
+				}
+			} else {
+				http.Redirect(w, r, "/login", http.StatusSeeOther)
 				return
 			}
-
-			http.Redirect(w, r, "/login", http.StatusSeeOther)
-			return
 		}
 	}
 
@@ -83,8 +92,19 @@ func (h *Handler) InsertUser(username, email, password string) error {
 	}
 
 	_, err = h.DB.Exec(
-        `INSERT INTO users (email, username, password_hash)
-        VALUES (?, ?, ?)
-    `, email, username, string(hashed))
-	return err
+		`INSERT INTO users (email, username, password_hash)
+		VALUES (?, ?, ?)`,
+		email, username, string(hashed),
+	)
+	if err != nil {
+		if strings.Contains(err.Error(), "users.email") {
+			return errors.New("email_exists")
+		}
+		if strings.Contains(err.Error(), "users.username") {
+			return errors.New("username_exists")
+		}
+		return err
+	}
+
+	return nil
 }
