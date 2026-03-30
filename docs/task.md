@@ -27,9 +27,9 @@ PHASE 4
 
     gérer le backend de Register (X) (HandleFunc /Register ... dans le main puis créer le dossier register.go) /internal /http
 
-    créer la page Login [ ]
+    créer la page Login [X]
 
-    géré le backend de Login [ ]
+    géré le backend de Login [X]
 
     Géré l'Auth [ ] (session + cookie)
 

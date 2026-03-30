@@ -4,8 +4,7 @@ import (
 	"net/http"
 	"html/template"
 	"golang.org/x/crypto/bcrypt"
-	"fmt"
-	//"forum/internal/models"
+	"forum/internal/models"
 
 )
 
@@ -16,7 +15,12 @@ func (h *Handler) HandleLogin(w http.ResponseWriter, r *http.Request){
 		return
 	}
 
+	data := models.LoginDataPage{}
+
 	if r.Method == http.MethodPost {
+
+		log := true
+
 		email := r.FormValue("email")
 		password := r.FormValue("password")
 
@@ -29,25 +33,35 @@ func (h *Handler) HandleLogin(w http.ResponseWriter, r *http.Request){
 		`, email).Scan(&enteremail, &enterpassword)
 
 		if err != nil {
-			fmt.Println("c qw ton email de con")
-			http.Redirect(w, r, "/login", http.StatusSeeOther)
-			return
+			data.Mail = "c'est quoi ton email de merde"
+			log = false
 		}
 
 		if bcrypt.CompareHashAndPassword([]byte(enterpassword), []byte(password)) != nil {
-			fmt.Println("Mauvais mdp fdp")
-			http.Redirect(w, r, "/login", http.StatusSeeOther)
+			data.Mdp = "Bien jouer t'as foiré le mot de passe conard"
+			log = false
+		}
+
+		if log {
+			http.Redirect(w, r, "/", http.StatusSeeOther)
 			return
 		}
+
 	}
 
-	tmpl, err := template.ParseFiles("./templates/Login.html")
+	h.executetemplate(w, data)
+
+}
+
+func (h *Handler) executetemplate(w http.ResponseWriter, data models.LoginDataPage, ){
+
+	tmpl, err := template.ParseFiles("./templates/login.html")
 	if err != nil {
 		handleerr(w, http.StatusInternalServerError, "Erreur de template")
 		return
 	}
 
-	if err := tmpl.Execute(w, nil); err != nil {
+	if err := tmpl.Execute(w, data); err != nil {
 		handleerr(w, http.StatusInternalServerError, "Erreur lors du rendu")
 		return
 	}
