@@ -15,16 +15,20 @@ internal/
   db/
     db.go
   handlers/
+    categories.go
     error.go
     finddb.go
     getuser.go
     homepage.go
     login.go
     logout.go
+    posts.go
     register.go
   models/
+    category.go
     err.go
     logindata.go
+    post.go
     user.go
 templates/
   errors/

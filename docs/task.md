@@ -35,13 +35,13 @@ PHASE 4
 
 PHASE 5
 
-    Création de la page post [ ] /template
+    Création de la page post [X] /template
 
-    Post.go [ ]
+    Post.go ( ) (faire en sorte que le bouton + envoie a la page Login si l'utilisateur n'est pas co)
 
-    Catégorie ( ) (Ajouté la possibilité de créer un post dans la page html) /template post.html
+    Catégorie [X] (Ajouté la possibilité de créer un post dans la page html) /template post.html
 
-    Catégorie.go ( )  ( faire le backend h.DB.Exec(``)... ) /internal /catégories
+    Catégorie.go [X]  ( faire le backend h.DB.Exec(``)... ) /internal /catégories
 
     Commentaire ( ) (dans la page post ajouter la parite commentaire front et back) /internal /http
 
