@@ -16,13 +16,18 @@ internal/
     db.go
   handlers/
     error.go
+    finddb.go
     homepage.go
+    login.go
+    register.go
   models/
     err.go
 templates/
   errors/
     err.html
   home.html
+  login.html
+  register.html
 static/
   css/
 database/
