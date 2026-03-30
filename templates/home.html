@@ -16,13 +16,57 @@
                 style="height:70px;width:auto;"
             >
         </a>
-        {{ if .User}}
+
+        {{ if .User }}
             <span class="btn User">Je crois que t => {{ .User.Username }}</span>
             <a class="btn login" href="/logout">Logout</a>
         {{ else }}
             <a class="btn login" href="/login">Login</a>
         {{ end }}
     </div>
+
+    <!-- Bouton -->
+    <button id="openPostPopup" class="btn">Créer un post</button>
+
+    <!-- Popup -->
+    <div id="postPopup" class="popup-overlay">
+        <div class="popup">
+            <h2>Créer un post</h2>
+
+            <form action="/post/create" method="POST">
+                <label>Titre</label>
+                <input type="text" name="title" required>
+
+                <label>Contenu</label>
+                <textarea name="content" required></textarea>
+
+                <label>Catégorie</label>
+                <select name="category">
+                    {{ range .Categories }}
+                        <option value="{{ .ID }}">{{ .Name }}</option>
+                    {{ end }}
+                </select>
+
+                <button type="submit" class="btn">Publier</button>
+            </form>
+
+            <button id="closePostPopup" class="close-btn">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        const popup = document.getElementById("postPopup");
+        const openBtn = document.getElementById("openPostPopup");
+        const closeBtn = document.getElementById("closePostPopup");
+
+        openBtn.onclick = () => popup.style.display = "flex";
+        closeBtn.onclick = () => popup.style.display = "none";
+
+        popup.onclick = (e) => {
+            if (e.target === popup) popup.style.display = "none";
+        };
+    </script>
 
 </body>
 </html>

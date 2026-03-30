@@ -232,3 +232,77 @@ input.error {
   .form-group input{padding:12px 13px}
   .btn-primary{padding:13px}
 }
+
+/* Overlay sombre */
+.popup-overlay {
+    display: none; /* caché par défaut */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Boîte du popup */
+.popup {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Formulaire en colonne */
+.popup form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* espace entre chaque élément */
+}
+
+/* Inputs, textarea et select */
+.popup input,
+.popup textarea,
+.popup select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Taille du textarea */
+.popup textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* Bouton publier */
+.popup button[type="submit"] {
+    margin-top: 10px;
+    padding: 10px;
+    background: #6a4bc3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Bouton fermer */
+.close-btn {
+    margin-top: 10px;
+    background: #c0392b;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
