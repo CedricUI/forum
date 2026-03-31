@@ -46,6 +46,8 @@ templates/
 static/
   css/
     style.css
+  js/
+    main.js
   forum_violet.svg
 database/
   schema.sql

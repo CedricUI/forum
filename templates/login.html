@@ -7,6 +7,7 @@
     <title>Forum</title>
 
     <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/main.js" defer></script>
 </head>
 
 <body>
@@ -21,19 +22,12 @@
         </a>
         <a class="btn login" href="/register">Register</a>
     </div>
-
     <main class="container">
-
         <section class="auth-wrap">
-
             <form action="/login" method="POST" class="auth-card">
-                
                 <h2 class="auth-title">Connectez vous</h2>
-
                 <div class="form-group">
-                    <label for="email">
-                        Email :
-                    </label>
+                    <label for="email">Email :</label>
                     {{if .Mail}}
                         <p class="error-message">{{.Mail}}</p>
                     {{end}}
@@ -47,11 +41,8 @@
                         class="{{if .Mail}}error{{end}}"
                     >
                 </div>
-
                 <div class="form-group">
-                    <label for="password">
-                        Mot de passe :
-                    </label>
+                    <label for="password">Mot de passe :</label>
                     {{if .Mdp}}
                         <p class="error-message">{{.Mdp}}</p>
                     {{end}}
@@ -65,17 +56,30 @@
                         class="{{if .Mdp}}error{{end}}"
                     >
                 </div>
-
+                <div class="form-group">
+                    <label for="category">Catégorie :</label>
+                    <select id="category" name="category">
+                        <option value="">-- Choisir une catégorie --</option>
+                        <option value="general">Général</option>
+                        <option value="annonces">Annonces</option>
+                        <option value="questions">Questions</option>
+                        <option value="new">+ Nouvelle catégorie</option>
+                    </select>
+                </div>
+                <div class="form-group" id="new-category-group" style="display: none;">
+                    <label for="new-category">Nouvelle catégorie :</label>
+                    <input
+                        type="text"
+                        id="new-category"
+                        name="new_category"
+                        placeholder="Nom de la nouvelle catégorie"
+                    >
+                </div>
                 <button type="submit" class="btn-primary">
                     Se connecter
                 </button>
-
             </form>
-
         </section>
-
     </main>
-
 </body>
-
 </html>

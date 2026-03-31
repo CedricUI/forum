@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forum</title>
   <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/main.js" defer></script>
 </head>
 <body>
 
@@ -55,21 +56,25 @@
             <h2>Créer un post</h2>
 
             <form action="/" method="POST">
-                <label>Titre</label>
-                <input type="text" name="title">
+                <label for="title">Titre</label>
+                <input type="text" id="title" name="title">
 
-                <label>Contenu</label>
-                <textarea name="content"></textarea>
+                <label for="content">Contenu</label>
+                <textarea id="content" name="content"></textarea>
 
-                <label>Catégorie</label>
-                <select name="category">
+                <label for="category">Catégorie</label>
+                <select id="category" name="category">
+                    <option value="">Choisir une catégorie</option>
                     {{ range .Categories }}
                         <option value="{{ .ID }}">{{ .Name }}</option>
                     {{ end }}
+                    <option value="new">+ Nouvelle catégorie</option>
                 </select>
 
-                <label>Créer Catégorie</label>
-                <input type="text" name="addcategory">
+                <div id="new-category-group" style="display: none;">
+                    <label for="new-category">Créer une catégorie</label>
+                    <input type="text" id="new-category" name="addcategory" placeholder="Nom de la nouvelle catégorie">
+                </div>
 
                 <button type="submit" class="btn">Publier</button>
             </form>
@@ -77,19 +82,5 @@
             <button id="closePostPopup" class="close-btn">Fermer</button>
         </div>
     </div>
-
-    <script>
-        const popup = document.getElementById("postPopup");
-        const openBtn = document.getElementById("openPostPopup");
-        const closeBtn = document.getElementById("closePostPopup");
-
-        openBtn.onclick = () => popup.style.display = "flex";
-        closeBtn.onclick = () => popup.style.display = "none";
-
-        popup.onclick = (e) => {
-            if (e.target === popup) popup.style.display = "none";
-        };
-    </script>
-
 </body>
 </html>
