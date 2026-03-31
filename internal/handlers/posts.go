@@ -18,6 +18,8 @@ func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie m
 		if catErr != nil {
 			fmt.Println("La catégorie existe déjà ou n'a pas pu être créée :", catErr)
 		}
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+		return
 	}
 
 	create := true
