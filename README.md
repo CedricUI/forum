@@ -11,13 +11,20 @@ Structure
 cmd/
   server/
     main.go
+database/
+  schema.sql
+docs/
+  command.md
+  task.md
 internal/
   db/
     db.go
+    init.go
   handlers/
     categories.go
     error.go
     finddb.go
+    getposts.go
     getuser.go
     homepage.go
     login.go
@@ -39,13 +46,14 @@ templates/
 static/
   css/
     style.css
-  foum_violet.svg
+  forum_violet.svg
 database/
   schema.sql
-docs/
-  Commande.md
-  task.md
+forum.db
+go.mod
+go.sum
 README.md
+
 
 PHASE 2
 

@@ -1,0 +1,51 @@
+package handlers
+
+import (
+	"forum/internal/models"
+)
+
+func (h *Handler) GetAllPosts() ([]models.Post, error) {
+
+	rows, err := h.DB.Query(`
+		SELECT 
+			posts.content,
+			posts.created_at,
+			posts.user_id,
+			posts.title,
+			categories.name,
+			users.username
+		FROM posts
+		JOIN users ON posts.user_id = users.id
+		JOIN post_categories ON posts.id = post_categories.post_id
+		JOIN categories ON post_categories.category_id = categories.id
+		ORDER BY posts.created_at DESC;
+	`)
+	
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var posts []models.Post
+
+	for rows.Next() {
+		var post models.Post
+		err := rows.Scan(
+			&post.Contenue,
+			&post.CreatedAt,
+			&post.UserId,
+			&post.Title,
+			&post.Categorie,
+			&post.Username,
+		)
+		if err != nil {
+			return nil, err
+		}
+		posts = append(posts, post)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return posts, nil
+}

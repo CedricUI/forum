@@ -5,4 +5,7 @@ type Post struct {
 	Categorie string
 	Title string
 	Contenue string
+	CreatedAt string
+	UserId int
+	Username string
 }

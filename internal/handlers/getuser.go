@@ -29,6 +29,9 @@ func (h *Handler)GetUserFromSession( r *http.Request) *models.User {
     }
 
 	var user models.User
+
+    user.Id = userID
+
     err = h.DB.QueryRow(`
         SELECT username FROM users WHERE id = ?
     `, userID).Scan(&user.Username)

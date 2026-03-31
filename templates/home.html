@@ -18,27 +18,48 @@
         </a>
 
         {{ if .User }}
-            <span class="btn User">Je crois que t => {{ .User.Username }}</span>
+            <span class="btn user">{{ .User.Username }}</span>
             <a class="btn login" href="/logout">Logout</a>
         {{ else }}
             <a class="btn login" href="/login">Login</a>
         {{ end }}
     </div>
 
-    <!-- Bouton -->
-    <button id="openPostPopup" class="btn">Créer un post</button>
+    <div class="posts-container">
+        {{ range .Posts }}
+            <div class="post">
+                <div class="post-header">
+                    <h3 class="post-title">{{ .Title }}</h3>
+                    <span class="post-category">{{ .Categorie }}</span>
+                </div>
 
-    <!-- Popup -->
+                <p class="post-meta">
+                    Par <strong>{{ .Username }}</strong> — {{ .CreatedAt }}
+                </p>
+
+                <p class="post-content">
+                    {{ .Contenue }}
+                </p>
+            </div>
+        {{ end }}
+    </div>
+
+    {{ if .User }}
+        <button id="openPostPopup" class="btn add">+</button>
+    {{ else }}
+        <a class="btn add" href="/login">+</a>
+    {{ end }}
+
     <div id="postPopup" class="popup-overlay">
         <div class="popup">
             <h2>Créer un post</h2>
 
             <form action="/" method="POST">
                 <label>Titre</label>
-                <input type="text" name="title" required>
+                <input type="text" name="title">
 
                 <label>Contenu</label>
-                <textarea name="content" required></textarea>
+                <textarea name="content"></textarea>
 
                 <label>Catégorie</label>
                 <select name="category">
@@ -57,7 +78,6 @@
         </div>
     </div>
 
-    <!-- Script -->
     <script>
         const popup = document.getElementById("postPopup");
         const openBtn = document.getElementById("openPostPopup");

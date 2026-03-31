@@ -3,44 +3,60 @@ package handlers
 import (
 	"html/template"
 	"net/http"
-    "forum/internal/models"
+
+	"forum/internal/models"
 )
 
-
 func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
-    if r.URL.Path != "/" {
-        handleerr(w, 404, "Page non trouvée")
-        return
-    }
-
-    if r.Method == http.MethodPost {
-        category := models.Post {
-            Addcategorie : r.FormValue("addcategory"),
-            Categorie : r.FormValue("category"),
-            Title : r.FormValue("title"),
-            Contenue : r.FormValue("content"),
-        }
-        h.Createpost(w, r, category)
+	if r.URL.Path != "/" {
+		handleerr(w, http.StatusNotFound, "Page non trouvée")
+		return
 	}
 
-    categories, err := h.GetAllCategories()
-    if err != nil {
-        handleerr(w, 500, "Impossible de charger les catégories")
-        return
-    }
+	if r.Method == http.MethodPost {
+		post := models.Post{
+			Addcategorie: r.FormValue("addcategory"),
+			Categorie:    r.FormValue("category"),
+			Title:        r.FormValue("title"),
+			Contenue:     r.FormValue("content"),
+		}
 
-    data := map[string]interface{}{
-       "User" : h.GetUserFromSession(r),
-       "Categories": categories,
-    }
+		h.Createpost(w, r, post)
+		return
+	}
 
-    tmpl, err := template.ParseFiles("./templates/home.html")
-    if err != nil {
-        handleerr(w, 500, "Erreur de template")
-        return
-    }
-    if err := tmpl.Execute(w, data); err != nil {
-        handleerr(w, 500, "Erreur lors du rendu")
-        return
-    }
+	if r.Method != http.MethodGet {
+		handleerr(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
+		return
+	}
+
+	categories, err := h.GetAllCategories()
+	if err != nil {
+		handleerr(w, http.StatusInternalServerError, "Impossible de charger les catégories")
+		return
+	}
+
+	posts, err := h.GetAllPosts()
+	if err != nil {
+		handleerr(w, http.StatusInternalServerError, "Impossible de charger les posts")
+		return
+	}
+
+	data := map[string]interface{}{
+		"User":       h.GetUserFromSession(r),
+		"Categories": categories,
+		"Posts":      posts,
+	}
+
+	tmpl, err := template.ParseFiles("./templates/home.html")
+	if err != nil {
+		handleerr(w, http.StatusInternalServerError, "Erreur de template")
+		return
+	}
+
+	err = tmpl.Execute(w, data)
+	if err != nil {
+		handleerr(w, http.StatusInternalServerError, "Erreur lors du rendu")
+		return
+	}
 }

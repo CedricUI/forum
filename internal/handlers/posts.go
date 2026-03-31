@@ -3,33 +3,53 @@ package handlers
 import (
 	"fmt"
 	"net/http"
+	"time"
 	"forum/internal/models"
 )
 
-
-
 func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie models.Post) {
-
 	if r.Method != http.MethodPost {
 		handleerr(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
 		return
 	}
 
-
 	if categorie.Addcategorie != "" {
 		catErr := h.InsertCategorie(categorie.Addcategorie)
 		if catErr != nil {
-			fmt.Println("la categorie existe deja")
+			fmt.Println("La catégorie existe déjà ou n'a pas pu être créée :", catErr)
 		}
 	}
 
+	create := true
+
+	switch {
+	case categorie.Title == "":
+		create = false
+	case categorie.Contenue == "":
+		create = false
+	case categorie.Categorie == "":
+		create = false
+	}
+
+	if !create {
+		handleerr(w, http.StatusBadRequest, "Veuillez remplir tous les champs")
+		return
+	}
+
+	postErr := h.InsertPost(r, categorie)
+	if postErr != nil {
+		fmt.Println("Erreur lors de la création du post :", postErr)
+		handleerr(w, http.StatusInternalServerError, "Erreur lors de la création du post")
+		return
+	}
+
+	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
 func (h *Handler) InsertCategorie(categorie string) error {
-
 	_, err := h.DB.Exec(
 		`INSERT INTO categories (name)
-		VALUES (?)`,
+		 VALUES (?)`,
 		categorie,
 	)
 	if err != nil {
@@ -39,3 +59,48 @@ func (h *Handler) InsertCategorie(categorie string) error {
 	return nil
 }
 
+func (h *Handler) InsertPost(r *http.Request, categorie models.Post) error {
+	user := h.GetUserFromSession(r)
+	if user == nil {
+		return fmt.Errorf("vous n'êtes pas connecté")
+	}
+
+	createdAt := time.Now().Format("2006-01-02 15:04:05")
+
+	res, err := h.DB.Exec(
+		`INSERT INTO posts (user_id, title, content, created_at)
+		VALUES (?, ?, ?, ?)`,
+		user.Id,
+		categorie.Title,
+		categorie.Contenue,
+		createdAt,
+	)
+	if err != nil {
+		return err
+	}
+
+	postID, err := res.LastInsertId()
+	if err != nil {
+		return err
+	}
+
+	err = h.InsertPostCategorie(postID, categorie.Categorie)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (h *Handler) InsertPostCategorie(postID int64, categoryID string) error {
+	_, err := h.DB.Exec(
+		`INSERT INTO post_categories (post_id, category_id)
+		 VALUES (?, ?)`,
+		postID, categoryID,
+	)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
