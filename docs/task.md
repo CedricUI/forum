@@ -45,7 +45,7 @@ PHASE 5
 
     Catégorie.go [X]  ( faire le backend h.DB.Exec(``)... ) /internal /catégories
 
-    Commentaire ( ) (dans la page post ajouter la partie commentaire front et back) /internal /http
+    Commentaire [X] (dans la page post ajouter la partie commentaire front et back) /internal /http
 
 PHASE 6
 
