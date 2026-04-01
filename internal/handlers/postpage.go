@@ -27,9 +27,12 @@ func (h *Handler) ShowPostHandler(w http.ResponseWriter, r *http.Request) {
 	}
     comm, err := h.GetCommByID(id)
 
+    user := h.GetUserFromSession(r)
+
     data := map[string]interface{}{
-		"Comm":       comm,
-		"post":      post,
+		"Comm":         comm,
+		"post":         post,
+        "User":         user,
 	}
 
 	tmpl := template.Must(template.ParseFiles("templates/post.html"))
