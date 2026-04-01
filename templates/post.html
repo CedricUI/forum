@@ -40,19 +40,39 @@
             </p>
 
             <div class="post-content">{{ .post.Contenue }}</div>
+                    
+        <div class="post-reactions">
+
+            <form action="/post/react/{{ .post.PostID }}?value=1" method="POST">
+                <button type="submit" class="reaction-icon">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6.03-.32c0-.41-.17-.79-.44-1.06L13 1 7.59 6.41C7.22 6.78 7 7.3 7 7.83V19c0 1.1.9 2 2 2h7c.82 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+                    </svg>
+                </button>
+            </form>
+
+            <form action="/post/react/{{ .post.PostID }}?value=-1" method="POST">
+                <button type="submit" class="reaction-icon">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path d="M15 3H8c-.82 0-1.54.5-1.84 1.22L3.14 11.27c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.3l-1 4.6-.03.32c0 .41.17.79.44 1.06L11 23l5.41-5.41c.37-.37.59-.89.59-1.42V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/>
+                    </svg>
+                </button>
+            </form>
+
+        </div>
         </section>
 
         <section class="comments-card">
-             <h3>Commentaires :</h3>
+            <h3>Commentaires :</h3>
             {{ range .Comm }}
-             <div class="comment">
-            <p class="comment-meta">
-             <strong>{{ .User }}</strong> — {{ .Date }}
-        </p>
-            <p class="comment-content">{{ .Msg }}</p>
-        </div>
-             {{ else }}
-            <p class="no-comment">Aucun commentaire pour le moment.</p>
+                <div class="comment">
+                    <p class="comment-meta">
+                        <strong>{{ .User }}</strong> — {{ .Date }}
+                    </p>
+                    <p class="comment-content">{{ .Msg }}</p>
+                </div>
+            {{ else }}
+                <p class="no-comment">Aucun commentaire pour le moment.</p>
             {{ end }}
         </section>
 

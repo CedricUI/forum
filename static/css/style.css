@@ -784,3 +784,31 @@ input.error {
 .no-comment {
   color: var(--muted);
 }
+
+.post-reactions{
+  display:flex;
+  gap:16px;
+  margin-top:16px;
+}
+
+.reaction-icon{
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:6px;
+  border-radius:8px;
+  transition:all 0.2s ease;
+}
+
+.icon{
+  width:22px;
+  height:22px;
+  fill:var(--muted);
+  transition:all 0.2s ease;
+}
+
+.reaction-icon:hover .icon{
+  fill:var(--accent-1);
+  transform:scale(1.15);
+  filter:drop-shadow(0 0 6px var(--accent-glow));
+}

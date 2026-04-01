@@ -24,7 +24,7 @@ func (h *Handler) ReactPost(w http.ResponseWriter, r *http.Request) {
 
     // Vérifier utilisateur
     user := h.GetUserFromSession(r)
-    if user.Id == 0 {
+    if user == nil {
         http.Redirect(w, r, "/login", http.StatusSeeOther)
         return
     }
