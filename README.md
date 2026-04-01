@@ -21,16 +21,19 @@ internal/
     db.go
     init.go
   handlers/
+    addposts.go
     categories.go
+    comment.go
+    delposts.go
     error.go
     finddb.go
     getposts.go
     getuser.go
     homepage.go
+    likedislikepost.go
     login.go
     logout.go
     postpage.go
-    posts.go
     register.go
   models/
     category.go

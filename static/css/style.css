@@ -812,3 +812,14 @@ input.error {
   transform:scale(1.15);
   filter:drop-shadow(0 0 6px var(--accent-glow));
 }
+
+.post-reactions form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reaction-count {
+    font-size: 0.95rem;
+    font-weight: bold;
+}
