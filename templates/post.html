@@ -2,28 +2,55 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>{{ .Title }}</title>
+    <title>{{ .post.Title }}</title>
     <link rel="stylesheet" href="/static/css/style.css">
-
 </head>
 
 <body>
     <div class="container">
 
         <h1 class="post-title">
-            {{ .Title }}
-            <span class="post-category">{{ .Categorie }}</span>
+            {{ .post.Title }}
+            <span class="post-category">{{ .post.Categorie }}</span>
         </h1>
 
         <p class="post-meta">
-            Publié par <strong>{{ .Username }}</strong> — {{ .CreatedAt }}
+            Publié par <strong>{{ .post.Username }}</strong> — {{ .post.CreatedAt }}
         </p>
 
         <div class="post-content">
-            {{ .Contenue }}
+            {{ .post.Contenue }}
         </div>
 
-        <a href="/" class="back-link">← Retour à l'accueil</a>
+        <a href="/" class="back-link">Retour à l'accueil</a>
+
+        <hr style="margin: 30px 0;">
+
+        <h3>Laisser un commentaire</h3>
+
+        <form action="/comment" method="POST">
+
+            <!-- 🔥 IMPORTANT : le bon chemin est .post.PostID -->
+            <input type="hidden" name="post_id" value="{{ .post.PostID }}">
+
+            <label for="content">Contenu</label>
+            <textarea id="content" name="content"></textarea>
+
+            <button type="submit" class="btn">Envoyer</button>
+        </form>
+
+        <hr style="margin: 30px 0;">
+
+        <h3>Commentaires</h3>
+
+        {{ range .Comm }}
+            <div class="comment">
+                <p><strong>{{ .User }}</strong> — {{ .Date }}</p>
+                <p>{{ .Msg }}</p>
+            </div>
+        {{ else }}
+            <p>Aucun commentaire pour le moment.</p>
+        {{ end }}
 
     </div>
 </body>

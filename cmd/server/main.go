@@ -28,6 +28,7 @@ func main() {
 	http.HandleFunc("/logout", handlers.Logout)
 	http.HandleFunc("/post/", handlers.ShowPostHandler)
 	http.HandleFunc("/delete-post", handlers.DeletePostHandler)
+	http.HandleFunc("/comment", handlers.CreateComment)
 
 	fmt.Println("Serveur démarré sur l'adresse http://localhost:8080")
 	http.ListenAndServe(":8080", nil)
