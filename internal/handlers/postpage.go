@@ -18,13 +18,20 @@ func (h *Handler) ShowPostHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	post, err := h.GetPostByID(id)
+    
 	if err != nil {
-		handleerr(w, http.StatusNotFound, "Post introuvable")
+        handleerr(w, http.StatusNotFound, "Post introuvable")
 		return
+	}
+    comm, err := h.GetCommByID(id)
+
+    data := map[string]interface{}{
+		"Comm":       comm,
+		"post":      post,
 	}
 
 	tmpl := template.Must(template.ParseFiles("templates/post.html"))
-	tmpl.Execute(w, post)
+	tmpl.Execute(w, data)
 }
 
 func (h *Handler) GetPostByID(id int) (models.Post, error) {
@@ -62,4 +69,37 @@ func (h *Handler) GetPostByID(id int) (models.Post, error) {
     }
 
     return post, nil
+}
+
+func (h *Handler) GetCommByID(id int) ([]models.Comment, error) {
+
+    commentsRows, err := h.DB.Query(`
+        SELECT comments.id, comments.content, comments.created_at, users.username
+        FROM comments
+        JOIN users ON comments.user_id = users.id
+        WHERE comments.post_id = ?
+        ORDER BY comments.created_at ASC
+    `, id)
+
+    if err != nil {
+        return nil, err
+    }
+
+    var allcom []models.Comment
+
+    for commentsRows.Next() {
+		var com models.Comment
+		err = commentsRows.Scan(
+			&com.Commentid,
+			&com.Msg,
+            // ici formaté date
+			&com.Date,
+			&com.User,
+		)
+		if err != nil {
+			return nil, err
+		}
+		allcom = append(allcom, com)
+	}
+    return allcom, nil
 }
