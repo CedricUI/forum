@@ -1,0 +1,65 @@
+package handlers
+
+import(
+	"net/http"
+	"strings"
+	"strconv"
+	"html/template"
+	"forum/internal/models"
+)
+
+func (h *Handler) ShowPostHandler(w http.ResponseWriter, r *http.Request) {
+
+	idStr := strings.TrimPrefix(r.URL.Path, "/post/")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "ID invalide", http.StatusBadRequest)
+		return
+	}
+
+	post, err := h.GetPostByID(id)
+	if err != nil {
+		handleerr(w, http.StatusNotFound, "Post introuvable")
+		return
+	}
+
+	tmpl := template.Must(template.ParseFiles("templates/post.html"))
+	tmpl.Execute(w, post)
+}
+
+func (h *Handler) GetPostByID(id int) (models.Post, error) {
+    var post models.Post
+
+    query := `
+        SELECT 
+            posts.content,
+            posts.created_at,
+            posts.user_id,
+            posts.title,
+            posts.id,
+            categories.name,
+            users.username
+        FROM posts
+        JOIN users ON posts.user_id = users.id
+        JOIN post_categories ON posts.id = post_categories.post_id
+        JOIN categories ON post_categories.category_id = categories.id
+        WHERE posts.id = ?
+        LIMIT 1;
+    `
+
+    err := h.DB.QueryRow(query, id).Scan(
+        &post.Contenue,
+        &post.CreatedAt,
+        &post.UserId,
+        &post.Title,
+        &post.PostID,
+        &post.Categorie,
+        &post.Username,
+    )
+
+    if err != nil {
+        return post, err
+    }
+
+    return post, nil
+}

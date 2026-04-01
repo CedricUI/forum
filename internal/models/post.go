@@ -8,4 +8,5 @@ type Post struct {
 	CreatedAt string
 	UserId int
 	Username string
+	PostID string
 }

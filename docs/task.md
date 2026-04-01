@@ -39,7 +39,7 @@ PHASE 5
 
     Post.go (X) (faire en sorte que le bouton + envoie a la page Login si l'utilisateur n'est pas co)
 
-    créer la page Post [ ]
+    créer la page Post [X]
 
     Catégorie [X] (Ajouté la possibilité de créer un post dans la page html) /template post.html
 

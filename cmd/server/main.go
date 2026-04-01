@@ -25,6 +25,7 @@ func main() {
 	http.HandleFunc("/register", handlers.HandleRegister)
 	http.HandleFunc("/login", handlers.HandleLogin)
 	http.HandleFunc("/logout", handlers.Logout)
+	http.HandleFunc("/post/", handlers.ShowPostHandler)
 
 	fmt.Println("Serveur démarré sur l'adresse http://localhost:8080")
 	http.ListenAndServe(":8080", nil)

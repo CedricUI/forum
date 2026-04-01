@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+    <div class="container">
+
+        <h1 class="post-title">
+            {{ .Title }}
+            <span class="post-category">{{ .Categorie }}</span>
+        </h1>
+
+        <p class="post-meta">
+            Publié par <strong>{{ .Username }}</strong> — {{ .CreatedAt }}
+        </p>
+
+        <div class="post-content">
+            {{ .Contenue }}
+        </div>
+
+        <a href="/" class="back-link">← Retour à l'accueil</a>
+
+    </div>
+</body>
+</html>

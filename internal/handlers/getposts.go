@@ -12,6 +12,7 @@ func (h *Handler) GetAllPosts() ([]models.Post, error) {
 			posts.created_at,
 			posts.user_id,
 			posts.title,
+			posts.id,
 			categories.name,
 			users.username
 		FROM posts
@@ -35,6 +36,7 @@ func (h *Handler) GetAllPosts() ([]models.Post, error) {
 			&post.CreatedAt,
 			&post.UserId,
 			&post.Title,
+			&post.PostID,
 			&post.Categorie,
 			&post.Username,
 		)

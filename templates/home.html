@@ -27,22 +27,25 @@
     </div>
 
     <div class="posts-container">
-        {{ range .Posts }}
-            <div class="post">
-                <div class="post-header">
-                    <h3 class="post-title">{{ .Title }}</h3>
-                    <span class="post-category">{{ .Categorie }}</span>
-                </div>
-
-                <p class="post-meta">
-                    Par <strong>{{ .Username }}</strong> — {{ .CreatedAt }}
-                </p>
-
-                <p class="post-content">
-                    {{ .Contenue }}
-                </p>
+    {{ range .Posts }}
+    <a href="/post/{{ .PostID }}" class="post-link">
+        <div class="post">
+            <div class="post-header">
+                <h3 class="post-title">{{ .Title }}</h3>
+                <span class="post-category">{{ .Categorie }}</span>
             </div>
-        {{ end }}
+
+            <p class="post-meta">
+                Par <strong>{{ .Username }}</strong> — {{ .CreatedAt }}
+            </p>
+
+            <p class="post-content">
+                {{ .Contenue }}
+            </p>
+        </div>
+    </a>
+    {{ end }}
+
     </div>
 
     {{ if .User }}
