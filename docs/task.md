@@ -51,7 +51,7 @@ PHASE 6
 
     Like Post [X]
 
-    Like Com ( ) (ajouter un boutton like et créer une table comment) /internal categories.go
+    Like Com (X) (ajouter un boutton like et créer une table comment.like)
 
 PHASE 7 
 

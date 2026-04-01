@@ -27,10 +27,12 @@ internal/
     delposts.go
     error.go
     finddb.go
+    getcomm.go
     getposts.go
     getuser.go
     homepage.go
     likedislikepost.go
+    likedislikecomm.go
     login.go
     logout.go
     postpage.go

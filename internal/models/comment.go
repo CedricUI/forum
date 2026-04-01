@@ -5,4 +5,6 @@ type Comment struct {
     User   string
     Msg string
 	Date string
+    Like int
+    Dislike int
 }

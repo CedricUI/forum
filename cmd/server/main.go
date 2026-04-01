@@ -30,6 +30,7 @@ func main() {
 	http.HandleFunc("/delete-post", handlers.DeletePostHandler)
 	http.HandleFunc("/comment", handlers.CreateComment)
 	http.HandleFunc("/post/react/", handlers.ReactPost)
+	http.HandleFunc("/comm/react/", handlers.ReactComm)
 	
 
 	fmt.Println("Serveur démarré sur l'adresse http://localhost:8080")
