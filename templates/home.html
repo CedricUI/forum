@@ -26,6 +26,16 @@
     {{ end }}
 </div>
 
+<nav class="categories-nav">
+    <a href="/" class="category-link active">Toutes</a>
+
+    {{ range .Categories }}
+        <a href="/?cat={{ .ID }}" class="category-link">
+            {{ .Name }}
+        </a>
+    {{ end }}
+</nav>
+
 <div class="posts-container">
 
 {{ range .Posts }}

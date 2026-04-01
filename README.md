@@ -28,6 +28,7 @@ internal/
     error.go
     finddb.go
     getcomm.go
+    getpostbycat.go
     getposts.go
     getuser.go
     homepage.go

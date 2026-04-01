@@ -3,7 +3,7 @@ package handlers
 import (
 	"html/template"
 	"net/http"
-
+	"strconv"
 	"forum/internal/models"
 )
 
@@ -37,7 +37,22 @@ func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	posts, err := h.GetAllPosts()
+	FcatStr := r.URL.Query().Get("cat")
+
+	var posts []models.Post
+
+	if FcatStr != "" {
+		Fcat, err := strconv.Atoi(FcatStr)
+		if err != nil {
+			handleerr(w, http.StatusBadRequest, "Catégorie invalide")
+			return
+		} else {
+			posts, err = h.GetPostsByCategory(Fcat)
+		}
+	} else {
+		posts, err = h.GetAllPosts()
+	}
+
 	if err != nil {
 		handleerr(w, http.StatusInternalServerError, "Impossible de charger les posts")
 		return
