@@ -9,81 +9,135 @@
 </head>
 <body>
 
-    <div class="header">
-        <a href="/">
-            <img 
-                src="/static/forum_violet.svg" 
-                alt="Le Forum"
-                style="height:70px;width:auto;"
-            >
-        </a>
-
-        {{ if .User }}
-            <span class="btn user">{{ .User.Username }}</span>
-            <a class="btn login" href="/logout">Logout</a>
-        {{ else }}
-            <a class="btn login" href="/login">Login</a>
-        {{ end }}
-    </div>
-
-    <div class="posts-container">
-    {{ range .Posts }}
-    <a href="/post/{{ .PostID }}" class="post-link">
-        <div class="post">
-            <div class="post-header">
-                <h3 class="post-title">{{ .Title }}</h3>
-                <span class="post-category">{{ .Categorie }}</span>
-            </div>
-
-            <p class="post-meta">
-                Par <strong>{{ .Username }}</strong> — {{ .CreatedAt }}
-            </p>
-
-            <p class="post-content">
-                {{ .Contenue }}
-            </p>
-        </div>
+<div class="header">
+    <a href="/">
+        <img 
+            src="/static/forum_violet.svg" 
+            alt="Le Forum"
+            style="height:70px;width:auto;"
+        >
     </a>
-    {{ end }}
-
-    </div>
 
     {{ if .User }}
-        <button id="openPostPopup" class="btn add">+</button>
+        <span class="btn user">{{ .User.Username }}</span>
+        <a class="btn login" href="/logout">Logout</a>
     {{ else }}
-        <a class="btn add" href="/login">+</a>
+        <a class="btn login" href="/login">Login</a>
+    {{ end }}
+</div>
+
+<div class="posts-container">
+
+{{ range .Posts }}
+
+<div class="post">
+
+    <!-- zone cliquable -->
+    <a href="/post/{{ .PostID }}" class="post-link">
+
+        <div class="post-header">
+            <h3 class="post-title">{{ .Title }}</h3>
+            <span class="post-category">{{ .Categorie }}</span>
+        </div>
+
+        <p class="post-meta">
+            Par <strong>{{ .Username }}</strong> — {{ .CreatedAt }}
+        </p>
+
+        <p class="post-content">
+            {{ .Contenue }}
+        </p>
+
+    </a>
+
+    <!-- actions -->
+    {{ if $.User }}
+    {{ if eq $.User.Id .UserId }}
+
+    <div class="post-actions">
+
+        <form action="/delete-post" method="POST">
+            <input type="hidden" name="post_id" value="{{ .PostID }}">
+            <button type="submit" class="delete-btn">
+                Supprimer
+            </button>
+        </form>
+
+    </div>
+
+    {{ end }}
     {{ end }}
 
-    <div id="postPopup" class="popup-overlay">
-        <div class="popup">
-            <h2>Créer un post</h2>
+</div>
 
-            <form action="/" method="POST">
-                <label for="title">Titre</label>
-                <input type="text" id="title" name="title">
+{{ end }}
 
-                <label for="content">Contenu</label>
-                <textarea id="content" name="content"></textarea>
+</div>
 
-                <label for="category">Catégorie</label>
-                <select id="category" name="category">
-                    <option value="">Choisir une catégorie</option>
-                    {{ range .Categories }}
-                        <option value="{{ .ID }}">{{ .Name }}</option>
-                    {{ end }}
-                    <option value="new">+ Nouvelle catégorie</option>
-                </select>
+{{ if .User }}
+    <button id="openPostPopup" class="btn add">+</button>
+{{ else }}
+    <a class="btn add" href="/login">+</a>
+{{ end }}
 
-                <div id="new-category-group" style="display: none;">
-                    <label for="new-category">Créer une catégorie</label>
-                    <input type="text" id="new-category" name="addcategory" placeholder="Nom de la nouvelle catégorie">
-                </div>
+<div id="postPopup" class="popup-overlay">
+    <div class="popup">
+        <h2>Créer un post</h2>
 
-                <button type="submit" class="btn">Publier</button>
-            </form>
+        <form action="/" method="POST">
 
-            <button id="closePostPopup" class="close-btn">Fermer</button>
-        </div>
+            <label for="title">Titre</label>
+            <input type="text" id="title" name="title">
+
+            <label for="content">Contenu</label>
+            <textarea id="content" name="content"></textarea>
+
+            <label for="category">Catégorie</label>
+            <select id="category" name="category">
+
+                <option value="">
+                    Choisir une catégorie
+                </option>
+
+                {{ range .Categories }}
+                    <option value="{{ .ID }}">
+                        {{ .Name }}
+                    </option>
+                {{ end }}
+
+                <option value="new">
+                    + Nouvelle catégorie
+                </option>
+
+            </select>
+
+            <div id="new-category-group" style="display:none;">
+
+                <label for="new-category">
+                    Créer une catégorie
+                </label>
+
+                <input 
+                    type="text"
+                    id="new-category"
+                    name="addcategory"
+                    placeholder="Nom de la nouvelle catégorie"
+                >
+
+            </div>
+
+            <button type="submit" class="btn">
+                Publier
+            </button>
+
+        </form>
+
+        <button id="closePostPopup" class="close-btn">
+            Fermer
+        </button>
+
     </div>
+</div>
+
 </body>
 </html>

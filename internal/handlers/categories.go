@@ -4,6 +4,7 @@ import(
 	"forum/internal/models"
 )
 
+// GetAllCategories récupère toutes les catégories en base pour l'affichage.
 func (h *Handler) GetAllCategories() ([]models.Category, error) {
 
 	rows, err := h.DB.Query(`SELECT id, name FROM categories`)

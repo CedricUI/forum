@@ -7,6 +7,7 @@ import (
 	"forum/internal/models"
 )
 
+// Createpost valide les donnees du formulaire puis créé un post ou une catégorie.
 func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie models.Post) {
 	if r.Method != http.MethodPost {
 		handleerr(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
@@ -48,6 +49,7 @@ func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie m
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
+// InsertCategorie ajoute une nouvelle catégorie dans la base.
 func (h *Handler) InsertCategorie(categorie string) error {
 	_, err := h.DB.Exec(
 		`INSERT INTO categories (name)
@@ -61,6 +63,7 @@ func (h *Handler) InsertCategorie(categorie string) error {
 	return nil
 }
 
+// InsertPost ajoute le post en base puis l'associé à sa catégorie.
 func (h *Handler) InsertPost(r *http.Request, categorie models.Post) error {
 	user := h.GetUserFromSession(r)
 	if user == nil {
@@ -94,6 +97,7 @@ func (h *Handler) InsertPost(r *http.Request, categorie models.Post) error {
 	return nil
 }
 
+// InsertPostCategorie créé le lien entre un post et une catégorie.
 func (h *Handler) InsertPostCategorie(postID int64, categoryID string) error {
 	_, err := h.DB.Exec(
 		`INSERT INTO post_categories (post_id, category_id)

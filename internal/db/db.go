@@ -7,6 +7,7 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
+// OpenDB ouvre SQLite puis verifie la connexion et active les cles étrangères.
 func OpenDB() (* sql.DB, error) {
 	db, err := sql.Open("sqlite3", "./forum.db")
 	if err != nil {

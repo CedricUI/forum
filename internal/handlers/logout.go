@@ -4,6 +4,7 @@ import (
 	"net/http"
 )
 
+// Logout supprime la session active, efface le cookie et redirige vers l'accueil.
 func (h *Handler) Logout(w http.ResponseWriter, r *http.Request) {
 	cookie, err := r.Cookie("session_id")
 	if err == nil {

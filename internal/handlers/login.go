@@ -10,6 +10,7 @@ import (
 
 )
 
+// HandleLogin affiche le formulaire, vérifie les identifiants et créé la session.
 func (h *Handler) HandleLogin(w http.ResponseWriter, r *http.Request){
 
 	if r.Method != http.MethodGet && r.Method != http.MethodPost {
@@ -71,6 +72,7 @@ func (h *Handler) HandleLogin(w http.ResponseWriter, r *http.Request){
 
 }
 
+// executetemplate rend la page de connexion avec les messages de validation.
 func (h *Handler) executetemplate(w http.ResponseWriter, data models.LoginDataPage, ){
 
 	tmpl, err := template.ParseFiles("./templates/login.html")

@@ -8,6 +8,7 @@ import(
 	"forum/internal/models"
 )
 
+// ShowPostHandler extrait l'ID depuis l'URL et affiche le post demandé.
 func (h *Handler) ShowPostHandler(w http.ResponseWriter, r *http.Request) {
 
 	idStr := strings.TrimPrefix(r.URL.Path, "/post/")
@@ -34,6 +35,7 @@ func (h *Handler) ShowPostHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, data)
 }
 
+// GetPostByID recupere un post unique avec son auteur et sa categorie.
 func (h *Handler) GetPostByID(id int) (models.Post, error) {
     var post models.Post
 

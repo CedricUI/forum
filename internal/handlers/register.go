@@ -16,6 +16,7 @@ type RegisterDataPage struct {
 	Mdp  string
 }
 
+// HandleRegister affiche le formulaire, valide les champs et créé le compte utilisateur.
 func (h *Handler) HandleRegister(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet && r.Method != http.MethodPost {
 		handleerr(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
@@ -85,6 +86,7 @@ func (h *Handler) HandleRegister(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// InsertUser crypte le mot de passe puis insère un nouvel utilisateur en base.
 func (h *Handler) InsertUser(username, email, password string) error {
 	hashed, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 	if err != nil {

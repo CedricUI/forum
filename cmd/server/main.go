@@ -8,6 +8,7 @@ import (
 	my "forum/internal/handlers"
 )
 
+// main initialise la base, configure les routes HTTP et lance le serveur web.
 func main() {
 
 	database, err := db.OpenDB()
@@ -26,6 +27,7 @@ func main() {
 	http.HandleFunc("/login", handlers.HandleLogin)
 	http.HandleFunc("/logout", handlers.Logout)
 	http.HandleFunc("/post/", handlers.ShowPostHandler)
+	http.HandleFunc("/delete-post", handlers.DeletePostHandler)
 	http.HandleFunc("/comment", handlers.CreateComment)
 	http.HandleFunc("/post/react/", handlers.ReactPost)
 
