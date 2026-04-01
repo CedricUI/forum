@@ -29,6 +29,7 @@ internal/
     homepage.go
     login.go
     logout.go
+    postpage.go
     posts.go
     register.go
   models/
@@ -42,6 +43,7 @@ templates/
     err.html
   home.html
   login.html
+  post.html
   register.html
 static/
   css/
