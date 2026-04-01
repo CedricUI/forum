@@ -614,6 +614,18 @@ input.error {
   margin: 0;
 }
 
+.post-link{
+  text-decoration:none;
+  color:inherit;
+  display:block;
+}
+
+.post-actions{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:6px;
+}
+
 .delete-btn {
   margin-top: 8px;
   margin-left: auto;
