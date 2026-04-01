@@ -6,6 +6,7 @@ import (
 	"os"
 )
 
+// InitDB lit le schema SQL puis l'execute pour initialiser la base de données.
 func InitDB(database *sql.DB) {
 	schema, err := os.ReadFile("database/schema.sql")
 	if err != nil {

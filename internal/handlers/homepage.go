@@ -7,6 +7,7 @@ import (
 	"forum/internal/models"
 )
 
+// HomeHandler gère la page d'accueil, la création de post et le rendu des données.
 func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		handleerr(w, http.StatusNotFound, "Page non trouvée")

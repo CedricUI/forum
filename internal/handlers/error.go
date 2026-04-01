@@ -7,6 +7,7 @@ import (
     "forum/internal/models"
 )
 
+// handleerr construit puis affiche la page d'erreur avec le statut HTTP fourni.
 func handleerr(w http.ResponseWriter, ernbr int, ermsg string) {
     data := models.Dataerr{
         Nbr: ernbr,

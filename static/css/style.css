@@ -614,6 +614,24 @@ input.error {
   margin: 0;
 }
 
+.delete-btn {
+  margin-top: 8px;
+  margin-left: auto;
+  display: block;
+  padding: 4px 10px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent-1);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.delete-btn:hover {
+  background: var(--accent-2);
+}
+
 .post:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 32px rgba(163, 13, 173, 0.25);

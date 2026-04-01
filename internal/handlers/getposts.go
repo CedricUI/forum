@@ -4,6 +4,7 @@ import (
 	"forum/internal/models"
 )
 
+// GetAllPosts récupère les posts avec leur auteur et leur catégorie.
 func (h *Handler) GetAllPosts() ([]models.Post, error) {
 
 	rows, err := h.DB.Query(`

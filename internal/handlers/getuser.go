@@ -6,6 +6,7 @@ import (
 	"time"
 )
 
+// GetUserFromSession retourne l'utilisateur associé au cookie de session valide.
 func (h *Handler)GetUserFromSession( r *http.Request) *models.User {
 
 	cookie, err := r.Cookie("session_id")
