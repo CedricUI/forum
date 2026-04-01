@@ -21,7 +21,7 @@ func (h *Handler) CreateComment(w http.ResponseWriter, r *http.Request) {
 	}
 
 	userID := h.GetUserFromSession(r)
-	if userID.Id == 0 {
+	if userID == nil {
 		http.Redirect(w, r, "/login", http.StatusSeeOther)
 		return
 	}

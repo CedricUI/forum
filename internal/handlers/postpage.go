@@ -47,7 +47,16 @@ func (h *Handler) GetPostByID(id int) (models.Post, error) {
             posts.title,
             posts.id,
             categories.name,
-            users.username
+            users.username,
+
+            -- Nombre de likes
+            (SELECT COUNT(*) FROM post_likes 
+            WHERE post_likes.post_id = posts.id AND value = 1) AS like_count,
+
+            -- Nombre de dislikes
+            (SELECT COUNT(*) FROM post_likes 
+            WHERE post_likes.post_id = posts.id AND value = -1) AS dislike_count
+
         FROM posts
         JOIN users ON posts.user_id = users.id
         JOIN post_categories ON posts.id = post_categories.post_id
@@ -64,6 +73,8 @@ func (h *Handler) GetPostByID(id int) (models.Post, error) {
         &post.PostID,
         &post.Categorie,
         &post.Username,
+        &post.Like,
+        &post.Dislike,
     )
 
     if err != nil {

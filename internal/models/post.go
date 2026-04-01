@@ -9,4 +9,6 @@ type Post struct {
 	UserId int
 	Username string
 	PostID int
+	Like int
+	Dislike int
 }
