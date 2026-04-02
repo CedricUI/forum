@@ -19,22 +19,31 @@
     </a>
 
     {{ if .User }}
-        <span class="btn user">{{ .User.Username }}</span>
+        <div class="burger-wrapper">
+            <button class="burger-btn" id="burgerBtn">{{ .User.Username }}</button>
+                <div class="burger-menu" id="burgerMenu">
+                    <a href="?like=true">Posts Likés</a>
+                    <a href="?w=true">Posts Écrits</a>
+                    <a href="/settings">Paramètres</a>
+                </div>
+            </div>
         <a class="btn login" href="/logout">Logout</a>
     {{ else }}
         <a class="btn login" href="/login">Login</a>
     {{ end }}
 </div>
 
-<nav class="categories-nav">
-    <a href="/" class="category-link active">Toutes</a>
-
-    {{ range .Categories }}
-        <a href="/?cat={{ .ID }}" class="category-link">
-            {{ .Name }}
+    <nav class="categories-nav">
+        <a href="/" class="category-link {{ if eq .ActiveCat "" }}active{{ end }}">
+            Toutes
         </a>
-    {{ end }}
-</nav>
+
+        {{ range .Categories }}
+            <a href="/?cat={{ .ID }}" class="category-link {{ if eq $.ActiveCat (printf "%d" .ID) }}active{{ end }}">
+                {{ .Name }}
+            </a>
+        {{ end }}
+    </nav>
 
 <div class="posts-container">
 

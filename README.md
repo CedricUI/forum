@@ -29,6 +29,7 @@ internal/
     finddb.go
     getcomm.go
     getpostbycat.go
+    getpostsbylike.go
     getposts.go
     getuser.go
     homepage.go

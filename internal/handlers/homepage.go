@@ -36,32 +36,38 @@ func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
 		handleerr(w, http.StatusInternalServerError, "Impossible de charger les catégories")
 		return
 	}
+	user := h.GetUserFromSession(r)
 
-	FcatStr := r.URL.Query().Get("cat")
+	activeCat := r.URL.Query().Get("cat")
+	isLike := r.URL.Query().Get("like") 
+	isWrite := r.URL.Query().Get("w")
 
 	var posts []models.Post
 
-	if FcatStr != "" {
-		Fcat, err := strconv.Atoi(FcatStr)
+	if activeCat != "" {
+		Fcat, err := strconv.Atoi(activeCat)
 		if err != nil {
 			handleerr(w, http.StatusBadRequest, "Catégorie invalide")
 			return
-		} else {
-			posts, err = h.GetPostsByCategory(Fcat)
 		}
+		posts, err = h.GetPostsByCategory(Fcat)
+	} else if isLike == "true" {
+		posts, err = h.GetPostsByLike(user.Id)
+	} else if isWrite == "true" {
+		posts, err = h.GetPostsByWrite(user.Id)
 	} else {
 		posts, err = h.GetAllPosts()
 	}
-
 	if err != nil {
 		handleerr(w, http.StatusInternalServerError, "Impossible de charger les posts")
 		return
 	}
 
 	data := map[string]interface{}{
-		"User":       h.GetUserFromSession(r),
+		"User":       user,
 		"Categories": categories,
 		"Posts":      posts,
+		"ActiveCat":  activeCat,
 	}
 
 	tmpl, err := template.ParseFiles("./templates/home.html")

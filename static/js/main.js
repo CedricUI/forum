@@ -1,12 +1,9 @@
-// On écoute l'événement "DOMContentLoaded" sur le document (toute la page HTML)
-// Cet événement est déclenché automatiquement par le navigateur quand le HTML est entièrement construit
-// Tout le code est à l'intérieur, il ne s'exécutera qu'après ce signal
 document.addEventListener("DOMContentLoaded", () => {
 
     // document.getElementById() cherche dans le HTML la balise qui a cet id=""
     // On stocke le résultat dans une constante pour pouvoir l'utiliser plus bas
-    const popup = document.getElementById("postPopup");       // La fenêtre popup
-    const openBtn = document.getElementById("openPostPopup"); // Le bouton pour ouvrir
+    const popup = document.getElementById("postPopup");        // La fenêtre popup
+    const openBtn = document.getElementById("openPostPopup");  // Le bouton pour ouvrir
     const closeBtn = document.getElementById("closePostPopup"); // Le bouton pour fermer
 
     // On vérifie que ces deux éléments existent bien dans le HTML
@@ -18,6 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
             // .style.display modifie directement le CSS de l'élément
             // "flex" = visible (équivalent à écrire display: flex en CSS)
             popup.style.display = "flex";
+            // document.body.style.overflow bloque le scroll de la page
+            // "hidden" = l'utilisateur ne peut plus faire défiler la page derrière le popup
+            document.body.style.overflow = "hidden";
         };
     }
 
@@ -25,6 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
         closeBtn.onclick = () => {
             // "none" = invisible (équivalent à écrire display: none en CSS)
             popup.style.display = "none";
+            // "" = valeur vide, ce qui rétablit le comportement par défaut du scroll
+            document.body.style.overflow = "";
         };
     }
 
@@ -36,14 +38,15 @@ document.addEventListener("DOMContentLoaded", () => {
             // Si c'est exactement le popup (le fond) et pas un élément à l'intérieur...
             if (e.target === popup) {
                 popup.style.display = "none"; // ...on ferme le popup
+                document.body.style.overflow = ""; // ...et on rétablit le scroll
             }
         };
     }
 
     // On récupère les trois éléments liés à la sélection de catégorie
-    const categorySelect = document.getElementById("category");            // Le <select>
+    const categorySelect = document.getElementById("category");             // Le <select>
     const newCategoryGroup = document.getElementById("new-category-group"); // Le bloc contenant le champ
-    const newCategoryInput = document.getElementById("new-category");       // Le <input> texte
+    const newCategoryInput = document.getElementById("new-category");        // Le <input> texte
 
     if (categorySelect && newCategoryGroup && newCategoryInput) {
         // addEventListener("change", ...) écoute chaque changement de valeur du <select>
@@ -57,9 +60,40 @@ document.addEventListener("DOMContentLoaded", () => {
                 newCategoryInput.required = true;         // .required = true rend le champ obligatoire dans le formulaire HTML
             } else {
                 newCategoryGroup.style.display = "none";  // On cache le bloc
-                newCategoryInput.required = false;         // Le champ n'est plus obligatoire
-                newCategoryInput.value = "";               // .value = "" vide le contenu du champ texte
+                newCategoryInput.required = false;        // Le champ n'est plus obligatoire
+                newCategoryInput.value = "";              // .value = "" vide le contenu du champ texte
             }
         });
     }
+
+    // --- Menu burger ---
+
+    // On récupère le bouton qui affiche le nom de l'utilisateur et le menu déroulant
+    const burgerBtn = document.getElementById("burgerBtn");
+    const burgerMenu = document.getElementById("burgerMenu");
+
+    // On vérifie que ces deux éléments existent bien dans le HTML
+    if (burgerBtn && burgerMenu) {
+        // Au clic sur le bouton, on bascule l'affichage du menu
+        // "e" est l'objet événement, il contient les infos sur le clic
+        burgerBtn.onclick = (e) => {
+            // e.stopPropagation() empêche le clic de "remonter" jusqu'au document
+            // Sans ça, le listener sur document (plus bas) recevrait aussi ce clic
+            // et fermerait le menu aussitôt qu'il vient de s'ouvrir
+            e.stopPropagation();
+
+            // .classList.toggle() ajoute la classe "open" si elle est absente, la retire si elle est présente
+            // C'est le CSS de .burger-menu.open { display: block } qui rend le menu visible
+            burgerMenu.classList.toggle("open");
+        };
+
+        // On écoute les clics sur toute la page
+        // Si l'utilisateur clique n'importe où en dehors du menu, on le ferme
+        document.addEventListener("click", () => {
+            // .classList.remove() retire la classe "open" du menu
+            // Sans la classe "open", le CSS repasse le menu en display: none
+            burgerMenu.classList.remove("open");
+        });
+    }
+
 });

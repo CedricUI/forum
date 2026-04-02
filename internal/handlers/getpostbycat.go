@@ -50,8 +50,8 @@ func (h *Handler) GetPostsByCategory(category int) ([]models.Post, error) {
 			&post.PostID,
 			&post.Categorie,
 			&post.Username,
-			&post.Like,    // ajouté
-			&post.Dislike, // ajouté
+			&post.Like,
+			&post.Dislike,
 		)
 		if err != nil {
 			return nil, err

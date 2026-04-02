@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"time"
 	"forum/internal/models"
+	"strconv"
 )
 
 // Createpost valide les donnees du formulaire puis créé un post ou une catégorie.
@@ -15,12 +16,11 @@ func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie m
 	}
 
 	if categorie.Addcategorie != "" {
-		catErr := h.InsertCategorie(categorie.Addcategorie)
+		catErr, catID := h.InsertCategorie(categorie.Addcategorie)
 		if catErr != nil {
 			fmt.Println("La catégorie existe déjà ou n'a pas pu être créée :", catErr)
 		}
-		http.Redirect(w, r, "/", http.StatusSeeOther)
-		return
+		categorie.Categorie = catID
 	}
 
 	create := true
@@ -50,17 +50,21 @@ func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie m
 }
 
 // InsertCategorie ajoute une nouvelle catégorie dans la base.
-func (h *Handler) InsertCategorie(categorie string) error {
-	_, err := h.DB.Exec(
+func (h *Handler) InsertCategorie(categorie string) (error, string) {
+	res, err := h.DB.Exec(
 		`INSERT INTO categories (name)
 		 VALUES (?)`,
 		categorie,
 	)
 	if err != nil {
-		return err
+		return err, ""
 	}
-
-	return nil
+	categorieID, err := res.LastInsertId()
+	catID:= strconv.Itoa(int(categorieID))
+	if err != nil {
+		return err, "" 
+	}
+	return nil, catID
 }
 
 // InsertPost ajoute le post en base puis l'associé à sa catégorie.
