@@ -1,10 +1,10 @@
 package handlers
 
 import (
+	"forum/internal/models"
 	"html/template"
 	"net/http"
 	"strconv"
-	"forum/internal/models"
 )
 
 // HomeHandler gère la page d'accueil, la création de post et le rendu des données.
@@ -50,13 +50,13 @@ func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
 			handleerr(w, http.StatusBadRequest, "Catégorie invalide")
 			return
 		}
-		posts, err = h.GetPostsByCategory(Fcat)
+		posts, err = h.GetAnyPosts(4, Fcat)
 	} else if isLike == "true" {
-		posts, err = h.GetPostsByLike(user.Id)
+		posts, err = h.GetAnyPosts(2, user.Id)
 	} else if isWrite == "true" {
-		posts, err = h.GetPostsByWrite(user.Id)
+		posts, err = h.GetAnyPosts(3, user.Id)
 	} else {
-		posts, err = h.GetAllPosts()
+		posts, err = h.GetAnyPosts(1)
 	}
 	if err != nil {
 		handleerr(w, http.StatusInternalServerError, "Impossible de charger les posts")

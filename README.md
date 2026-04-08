@@ -27,10 +27,8 @@ internal/
     delposts.go
     error.go
     finddb.go
+    getanypost.go
     getcomm.go
-    getpostbycat.go
-    getpostsbylike.go
-    getposts.go
     getuser.go
     homepage.go
     likedislikepost.go

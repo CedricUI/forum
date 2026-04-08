@@ -35,18 +35,18 @@ func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie m
 	}
 
 	if !create {
-		handleerr(w, http.StatusBadRequest, "Veuillez remplir tous les champs")
+		http.Redirect(w, r, "/", http.StatusSeeOther)
 		return
 	}
 
-	postErr := h.InsertPost(r, categorie)
+	postErr, postID := h.InsertPost(r, categorie)
 	if postErr != nil {
 		fmt.Println("Erreur lors de la création du post :", postErr)
 		handleerr(w, http.StatusInternalServerError, "Erreur lors de la création du post")
 		return
 	}
 
-	http.Redirect(w, r, "/", http.StatusSeeOther)
+	http.Redirect(w, r, "/post/" + postID, http.StatusSeeOther)
 }
 
 // InsertCategorie ajoute une nouvelle catégorie dans la base.
@@ -68,10 +68,10 @@ func (h *Handler) InsertCategorie(categorie string) (error, string) {
 }
 
 // InsertPost ajoute le post en base puis l'associé à sa catégorie.
-func (h *Handler) InsertPost(r *http.Request, categorie models.Post) error {
+func (h *Handler) InsertPost(r *http.Request, categorie models.Post) (error, string) {
 	user := h.GetUserFromSession(r)
 	if user == nil {
-		return fmt.Errorf("vous n'êtes pas connecté")
+		return fmt.Errorf("vous n'êtes pas connecté"), ""
 	}
 
 	createdAt := time.Now().Format("2006-01-02 15:04:05")
@@ -85,20 +85,22 @@ func (h *Handler) InsertPost(r *http.Request, categorie models.Post) error {
 		createdAt,
 	)
 	if err != nil {
-		return err
+		return err, ""
 	}
 
 	postID, err := res.LastInsertId()
 	if err != nil {
-		return err
+		return err, ""
 	}
 
 	err = h.InsertPostCategorie(postID, categorie.Categorie)
 	if err != nil {
-		return err
+		return err, ""
 	}
 
-	return nil
+	pageID := strconv.Itoa(int(postID))
+
+	return nil, pageID
 }
 
 // InsertPostCategorie créé le lien entre un post et une catégorie.
