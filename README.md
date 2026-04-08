@@ -29,8 +29,9 @@ internal/
     finddb.go
     getcomm.go
     getpostbycat.go
-    getpostsbylike.go
+    getpostbywrite.go
     getposts.go
+    getpostsbylike.go
     getuser.go
     homepage.go
     likedislikepost.go
@@ -41,10 +42,17 @@ internal/
     register.go
   models/
     category.go
+    comment.go
     err.go
     logindata.go
     post.go
     user.go
+static/
+  css/
+    style.css
+  js/
+    main.js
+  forum_violet.svg
 templates/
   errors/
     err.html
@@ -52,12 +60,6 @@ templates/
   login.html
   post.html
   register.html
-static/
-  css/
-    style.css
-  js/
-    main.js
-  forum_violet.svg
 database/
   schema.sql
 forum.db

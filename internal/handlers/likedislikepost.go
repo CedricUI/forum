@@ -64,9 +64,12 @@ func (h *Handler) ReactPost(w http.ResponseWriter, r *http.Request) {
     }
     
     page := r.URL.Query().Get("page")
+    cat := r.URL.Query().Get("cat")
 
     if page == "1" {
         http.Redirect(w, r, "/post/"+idStr, http.StatusSeeOther)
+    } else if cat != "" {
+        http.Redirect(w, r, "/?cat="+cat, http.StatusSeeOther)
     } else {
         http.Redirect(w, r, "/", http.StatusSeeOther)
     }
