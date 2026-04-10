@@ -5,6 +5,9 @@ RUN mkdir -p /usr/src/app
 
 WORKDIR /usr/src/app
 
+# Installer gcc pour CGO
+RUN apk add --no-cache build-base
+
 COPY go.mod go.sum ./
 
 RUN go mod download
@@ -15,5 +18,8 @@ EXPOSE 8080
 
 ENV HOST=0.0.0.0 PORT=8080
 
-CMD ["go","run","go run cmd/server/main.go"]
+# Activer CGO
+ENV CGO_ENABLED=1
+
+CMD ["go","run","cmd/server/main.go"]
 
