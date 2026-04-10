@@ -17,7 +17,7 @@ func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost {
 		post := models.Post{
 			Addcategorie: r.FormValue("addcategory"),
-			Categorie:    r.FormValue("category"),
+			Categorie:    r.Form["category[]"],
 			Title:        r.FormValue("title"),
 			Contenue:     r.FormValue("content"),
 		}

@@ -44,24 +44,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // On récupère les trois éléments liés à la sélection de catégorie
-    const categorySelect = document.getElementById("category");             // Le <select>
-    const newCategoryGroup = document.getElementById("new-category-group"); // Le bloc contenant le champ
-    const newCategoryInput = document.getElementById("new-category");        // Le <input> texte
+    const newCategoryCheckbox = document.getElementById("newCategoryCheckbox");
+    const newCategoryGroup = document.getElementById("new-category-group");
+    const newCategoryInput = document.getElementById("new-category");
 
-    if (categorySelect && newCategoryGroup && newCategoryInput) {
-        // addEventListener("change", ...) écoute chaque changement de valeur du <select>
-        // Chaque fois que l'utilisateur choisit une option différente, la fonction s'exécute
-        categorySelect.addEventListener("change", () => {
-
-            // .value contient la valeur de l'option actuellement sélectionnée dans le <select>
-            // On compare cette valeur à la chaîne "new"
-            if (categorySelect.value === "new") {
-                newCategoryGroup.style.display = "block"; // On affiche le bloc (display: block en CSS)
-                newCategoryInput.required = true;         // .required = true rend le champ obligatoire dans le formulaire HTML
+    if (newCategoryCheckbox && newCategoryGroup && newCategoryInput) {
+        newCategoryCheckbox.addEventListener("change", () => {
+            if (newCategoryCheckbox.checked) {
+                newCategoryGroup.style.display = "block";
+                newCategoryInput.required = true;
             } else {
-                newCategoryGroup.style.display = "none";  // On cache le bloc
-                newCategoryInput.required = false;        // Le champ n'est plus obligatoire
-                newCategoryInput.value = "";              // .value = "" vide le contenu du champ texte
+                newCategoryGroup.style.display = "none";
+                newCategoryInput.required = false;
+                newCategoryInput.value = "";
             }
         });
     }

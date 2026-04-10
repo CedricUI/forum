@@ -3,6 +3,7 @@ package handlers
 import (
 	"fmt"
 	"forum/internal/models"
+	"strings"
 )
 
 var (
@@ -13,18 +14,19 @@ var (
 			posts.user_id,
 			posts.title,
 			posts.id,
-			categories.name,
+			IFNULL(GROUP_CONCAT(DISTINCT categories.name), '') AS categories,
 			users.username,
 			(SELECT COUNT(*) FROM post_likes 
-			WHERE post_likes.post_id = posts.id AND value = 1) AS like_count,
+				WHERE post_likes.post_id = posts.id AND value = 1) AS like_count,
 			(SELECT COUNT(*) FROM post_likes 
-			WHERE post_likes.post_id = posts.id AND value = -1) AS dislike_count
+				WHERE post_likes.post_id = posts.id AND value = -1) AS dislike_count
 		FROM posts
 		JOIN users ON posts.user_id = users.id
-		JOIN post_categories ON posts.id = post_categories.post_id
-		JOIN categories ON post_categories.category_id = categories.id
+		LEFT JOIN post_categories ON posts.id = post_categories.post_id
+		LEFT JOIN categories ON post_categories.category_id = categories.id
+		GROUP BY posts.id
 		ORDER BY posts.created_at DESC;
-	`
+`
 
 	bylike = `
 		SELECT 
@@ -46,7 +48,7 @@ var (
 			AND post_likes.user_id = ?
 		GROUP BY posts.id
 		ORDER BY posts.created_at DESC;
-	`
+`
 
 	bywrite = `
 		SELECT 
@@ -76,17 +78,20 @@ var (
 			posts.user_id,
 			posts.title,
 			posts.id,
-			categories.name,
+			IFNULL(GROUP_CONCAT(DISTINCT categories.name), '') AS categories,
 			users.username,
 			(SELECT COUNT(*) FROM post_likes 
-			WHERE post_likes.post_id = posts.id AND value = 1) AS like_count,
+				WHERE post_likes.post_id = posts.id AND value = 1) AS like_count,
 			(SELECT COUNT(*) FROM post_likes 
-			WHERE post_likes.post_id = posts.id AND value = -1) AS dislike_count
+				WHERE post_likes.post_id = posts.id AND value = -1) AS dislike_count
 		FROM posts
 		JOIN users ON posts.user_id = users.id
-		JOIN post_categories ON posts.id = post_categories.post_id
-		JOIN categories ON post_categories.category_id = categories.id
-		WHERE categories.id = ?
+		JOIN post_categories pc_filter ON posts.id = pc_filter.post_id
+		JOIN categories c_filter ON pc_filter.category_id = c_filter.id
+		LEFT JOIN post_categories ON posts.id = post_categories.post_id
+		LEFT JOIN categories ON post_categories.category_id = categories.id
+		WHERE c_filter.id = ?
+		GROUP BY posts.id
 		ORDER BY posts.created_at DESC;
 	`
 )
@@ -131,13 +136,15 @@ func (h *Handler) GetAnyPosts(filter int, arg ...interface{}) ([]models.Post, er
 
 	for rows.Next() {
 		var post models.Post
+		var cats string
+
 		err := rows.Scan(
 			&post.Contenue,
 			&post.CreatedAt,
 			&post.UserId,
 			&post.Title,
 			&post.PostID,
-			&post.Categorie,
+			&cats,
 			&post.Username,
 			&post.Like,
 			&post.Dislike,
@@ -146,8 +153,16 @@ func (h *Handler) GetAnyPosts(filter int, arg ...interface{}) ([]models.Post, er
 			fmt.Println("ici")
 			return nil, err
 		}
+
+		if cats != "" {
+			post.Categorie = strings.Split(cats, ",")
+		} else {
+			post.Categorie = []string{}
+		}
+
 		posts = append(posts, post)
 	}
+
 
 	if err := rows.Err(); err != nil {
 		return nil, err

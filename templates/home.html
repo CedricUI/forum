@@ -54,7 +54,12 @@
 
                 <div class="post-header">
                     <h3 class="post-title">{{ .Title }}</h3>
-                    <span class="post-category">{{ .Categorie }}</span>
+                    <div class="post-categories">
+                    {{ range .Categorie }}
+                        <span class="post-category">{{ . }}</span>
+                    {{ end }}
+                </div>
+
                 </div>
 
                 <p class="post-meta">
@@ -132,24 +137,23 @@
                 <label for="content">Contenu</label>
                 <textarea id="content" name="content"></textarea>
 
-                <label for="category">Catégorie</label>
-                <select id="category" name="category">
-
-                    <option value="">
-                        Choisir une catégorie
-                    </option>
+                <label>Catégories</label>
+                <div id="category-list" class="checkbox-group">
 
                     {{ range .Categories }}
-                    <option value="{{ .ID }}">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category[]" value="{{ .ID }}">
                         {{ .Name }}
-                    </option>
+                    </label>
                     {{ end }}
 
-                    <option value="new">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="newCategoryCheckbox" value="new">
                         + Nouvelle catégorie
-                    </option>
+                    </label>
 
-                </select>
+                </div>
+
 
                 <div id="new-category-group" style="display:none;">
 

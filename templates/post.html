@@ -32,7 +32,11 @@
         <section class="single-post-card">
             <div class="post-header">
                 <h1 class="post-title">{{ .post.Title }}</h1>
-                <span class="post-category">{{ .post.Categorie }}</span>
+                <div class="post-categories">
+                    {{ range .post.Categorie }}
+                        <span class="post-category">{{ . }}</span>
+                    {{ end }}
+                </div>
             </div>
 
             <p class="post-meta">

@@ -10,43 +10,54 @@ import (
 
 // Createpost valide les donnees du formulaire puis créé un post ou une catégorie.
 func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie models.Post) {
-	if r.Method != http.MethodPost {
-		handleerr(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
-		return
-	}
+    if r.Method != http.MethodPost {
+        handleerr(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
+        return
+    }
 
-	if categorie.Addcategorie != "" {
-		catErr, catID := h.InsertCategorie(categorie.Addcategorie)
-		if catErr != nil {
-			fmt.Println("La catégorie existe déjà ou n'a pas pu être créée :", catErr)
-		}
-		categorie.Categorie = catID
-	}
+    // Filtrer "new" de la liste des catégories
+    var cleanCategories []string
+    for _, cat := range categorie.Categorie {
+        if cat != "new" {
+            cleanCategories = append(cleanCategories, cat)
+        }
+    }
+    categorie.Categorie = cleanCategories
 
-	create := true
+    // Créer la nouvelle catégorie si demandé
+    if categorie.Addcategorie != "" {
+        catErr, catID := h.InsertCategorie(categorie.Addcategorie)
+        if catErr != nil {
+            fmt.Println("La catégorie existe déjà :", catErr)
+        } else {
+            // ✅ Réassigner le résultat d'append
+            categorie.Categorie = append(categorie.Categorie, catID)
+        }
+    }
 
-	switch {
-	case categorie.Title == "":
-		create = false
-	case categorie.Contenue == "":
-		create = false
-	case categorie.Categorie == "":
-		create = false
-	}
+    create := true
+    switch {
+    case categorie.Title == "":
+        create = false
+    case categorie.Contenue == "":
+        create = false
+    case len(categorie.Categorie) == 0:
+        create = false
+    }
 
-	if !create {
-		http.Redirect(w, r, "/", http.StatusSeeOther)
-		return
-	}
+    if !create {
+        http.Redirect(w, r, "/", http.StatusSeeOther)
+        return
+    }
 
-	postErr, postID := h.InsertPost(r, categorie)
-	if postErr != nil {
-		fmt.Println("Erreur lors de la création du post :", postErr)
-		handleerr(w, http.StatusInternalServerError, "Erreur lors de la création du post")
-		return
-	}
+    postErr, postID := h.InsertPost(r, categorie)
+    if postErr != nil {
+        fmt.Println("Erreur lors de la création du post :", postErr)
+        handleerr(w, http.StatusInternalServerError, "Erreur lors de la création du post")
+        return
+    }
 
-	http.Redirect(w, r, "/post/" + postID, http.StatusSeeOther)
+    http.Redirect(w, r, "/post/"+postID, http.StatusSeeOther)
 }
 
 // InsertCategorie ajoute une nouvelle catégorie dans la base.
@@ -104,14 +115,16 @@ func (h *Handler) InsertPost(r *http.Request, categorie models.Post) (error, str
 }
 
 // InsertPostCategorie créé le lien entre un post et une catégorie.
-func (h *Handler) InsertPostCategorie(postID int64, categoryID string) error {
-	_, err := h.DB.Exec(
-		`INSERT INTO post_categories (post_id, category_id)
-		 VALUES (?, ?)`,
-		postID, categoryID,
-	)
-	if err != nil {
-		return err
+func (h *Handler) InsertPostCategorie(postID int64, categoryID []string) error {
+	for _, id := range categoryID {
+		_, err := h.DB.Exec(
+			`INSERT INTO post_categories (post_id, category_id)
+			 VALUES (?, ?)`,
+			postID, id,
+		)
+		if err != nil {
+			return err
+		}
 	}
 
 	return nil
