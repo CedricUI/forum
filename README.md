@@ -85,4 +85,24 @@ PHASE 4
 
 création de copmte
 
-déconexion
+déconexion  
+
+![Docker](https://upload.wikimedia.org/wikipedia/commons/4/4e/Docker_%28container_engine%29_logo.svg)
+## Pour Docker
+
+**ENV :**  
+PORT=8080  
+HOST=0.0.0.0  
+GOLANG_VERSION=1.25.9  
+
+
+**Pour lancer le programme sous Docker:** 
+- Ouvrir **forum** avec le terminal.  
+- Taper :  ~/forum$ `docker compose up`  
+- Puis ouvrir : [http://localhost:80808](http://localhost:80808 "Forum") 
+
+**Pour arrêter le programme sous Docker:**   
+Dans votre terminal, taper : ~/forum$ `docker compose down`
+
+**Pour supprimmer les volumes (les données) et arrêter le programme sous Docker:**   
+Dans votre terminal, taper : ~/forum$ `docker compose down -v`
