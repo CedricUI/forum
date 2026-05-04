@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    image: forum:1.0
+    ports:
+      - "8080:8080"
+    container_name: container_forum
