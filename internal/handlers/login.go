@@ -34,12 +34,12 @@ func (h *Handler) HandleLogin(w http.ResponseWriter, r *http.Request){
 		`, email).Scan(&userID, &enterpassword)
 
 		if err != nil {
-			data.Mail = "c'est quoi ton email de merde"
+			data.Mail = "Mail invalide ou absent"
 			log = false
 		}
 
 		if bcrypt.CompareHashAndPassword([]byte(enterpassword), []byte(password)) != nil {
-			data.Mdp = "Bien jouer t'as foiré le mot de passe conard"
+			data.Mdp = "Mauvais mot de passe"
 			log = false
 		}
 

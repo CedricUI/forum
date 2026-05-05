@@ -34,12 +34,12 @@ func (h *Handler) HandleRegister(w http.ResponseWriter, r *http.Request) {
 		confirmPassword := r.FormValue("confirm_password")
 
 		if username == "" {
-			data.User = "Mets un username inbecile"
+			data.User = "Rentrez un pseudo valide"
 			verif = false
 		}
 
 		if email == "" {
-			data.Mail = "et l'email c'est pour qui ?"
+			data.Mail = "Rentrez un mail valide"
 			verif = false
 		} else {
 			if _, err := mail.ParseAddress(email); err != nil {
@@ -49,10 +49,10 @@ func (h *Handler) HandleRegister(w http.ResponseWriter, r *http.Request) {
 		}
 
 		if password == "" {
-			data.Mdp = "c'est vide la tu vois pas ?"
+			data.Mdp = "Rentrez un mot de passe valide"
 			verif = false
 		} else if password != confirmPassword {
-			data.Mdp = "Apprend a taper un mot de passe"
+			data.Mdp = "Mot de passe non identique"
 			verif = false
 		}
 
@@ -60,9 +60,9 @@ func (h *Handler) HandleRegister(w http.ResponseWriter, r *http.Request) {
 			insertUserErr := h.InsertUser(username, email, password)
 			if insertUserErr != nil {
 				if insertUserErr.Error() == "email_exists" {
-					data.Mail = "Copie pas c'est déja pris"
+					data.Mail = "Email déjà utilisé"
 				} else if insertUserErr.Error() == "username_exists" {
-					data.User = "Mais il existe déjà lui"
+					data.User = "Username déjà utilisé"
 				} else {
 					handleerr(w, http.StatusInternalServerError, "Erreur lors de l'inscription")
 					return
