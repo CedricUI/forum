@@ -61,8 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- Menu burger ---
-
     // On récupère le bouton qui affiche le nom de l'utilisateur et le menu déroulant
     const burgerBtn = document.getElementById("burgerBtn");
     const burgerMenu = document.getElementById("burgerMenu");

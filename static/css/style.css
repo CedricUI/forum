@@ -376,17 +376,23 @@ input.error {
   transition: all 0.2s ease;
 }
 
-.category-link:hover {
+/* .category-link:hover {
+  color: #fff;
+  background: var(--accent-1);
+  box-shadow: 0 0 10px var(--accent-glow);
+} */
+
+.category-link:focus {
   color: #fff;
   background: var(--accent-1);
   box-shadow: 0 0 10px var(--accent-glow);
 }
 
-.category-link.active {
+/* .category-link:active {
   color: #fff;
   background: var(--accent-1);
   box-shadow: 0 0 10px var(--accent-glow);
-}
+} */
 
 .burger-wrapper {
   position: absolute;
@@ -584,7 +590,6 @@ input.error {
     font-size: 13px !important;
     min-height: auto !important;
   }
-}
 }
 
 @media (max-width: 600px) {
