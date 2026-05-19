@@ -43,7 +43,7 @@ func (h *Handler) HandleRegister(w http.ResponseWriter, r *http.Request) {
 			verif = false
 		} else {
 			if _, err := mail.ParseAddress(email); err != nil {
-				data.Mail = "Conais pas cette abrutis"
+				data.Mail = "Email invalide"
 				verif = false
 			}
 		}
