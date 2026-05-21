@@ -1,108 +1,82 @@
-Prérequis :
-    Go 1.25.4
-    Git
+# Forum Fix
 
-Lancer le serveur
-    go run cmd/server/main.go
+Application web de forum en Go avec SQLite, authentification par session, posts, commentaires, catégories et réactions.
 
-    http://localhost:8080
+## Fonctionnalités
 
-Structure
-cmd/
-  server/
-    main.go
-database/
-  schema.sql
-docs/
-  command.md
-  task.md
-internal/
-  db/
-    db.go
-    init.go
-  handlers/
-    addposts.go
-    categories.go
-    comment.go
-    delposts.go
-    error.go
-    finddb.go
-    getanypost.go
-    getcomm.go
-    getuser.go
-    homepage.go
-    likedislikepost.go
-    likedislikecomm.go
-    login.go
-    logout.go
-    postpage.go
-    register.go
-  models/
-    category.go
-    comment.go
-    err.go
-    logindata.go
-    post.go
-    user.go
-static/
-  css/
-    style.css
-  js/
-    main.js
-  forum_violet.svg
-templates/
-  errors/
-    err.html
-  home.html
-  login.html
-  post.html
-  register.html
-database/
-  schema.sql
-forum.db
-go.mod
-go.sum
-README.md
+- inscription et connexion utilisateur
+- gestion de session par cookie
+- création et suppression de posts
+- ajout de commentaires
+- likes et dislikes sur posts et commentaires
+- filtrage des posts par catégorie, posts likés et posts écrits
+- pages d'erreur dédiées
 
+## Prérequis
 
-PHASE 2
+- Go `1.25.4`
+- Git
+- Docker et Docker Compose pour l'exécution conteneurisée
 
-création de la page dérreure globla
+## Lancer en local
 
-pour l'utilisé appelé la fonctiond depuis un fichier dans http : handleerr(w, "numéro de l'erreur", "Commentaire")
+Depuis la racine du projet :
 
-le dossier http a été changer en handlers
+```bash
+go run cmd/server/main.go
+```
 
-PHASE 3
+Le serveur écoute ensuite sur `http://localhost:8080`.
 
-Création des schema sql + récupération du lien dans le main via forum/internal/db db.go
+## Lancer les tests
 
-go get github.com/mattn/go-sqlite3
+```bash
+go test ./...
+```
 
-go mod tidy
+Les tests ajoutés couvrent notamment :
 
-PHASE 4
+- l'initialisation de la base SQLite
+- l'insertion utilisateur et la détection des doublons
+- la récupération d'utilisateur depuis une session
+- la récupération des posts avec filtres
+- la déconnexion et la suppression de session
 
-création de copmte
+## Docker
 
-déconexion  
+Pour démarrer l'application :
 
-![Docker](https://upload.wikimedia.org/wikipedia/commons/4/4e/Docker_%28container_engine%29_logo.svg)
-## Pour Docker
+```bash
+docker compose up
+```
 
-**ENV :**  
-PORT=8080  
-HOST=0.0.0.0  
-GOLANG_VERSION=1.25.9  
+Pour l'arrêter :
 
+```bash
+docker compose down
+```
 
-**Pour lancer le programme sous Docker:** 
-- Ouvrir **forum** avec le terminal.  
-- Taper :  ~/forum$ `docker compose up`  
-- Puis ouvrir : [http://localhost:8080](http://localhost:8080 "Forum") 
+Pour arrêter et supprimer les volumes :
 
-**Pour arrêter le programme sous Docker:**   
-Dans votre terminal, taper : ~/forum$ `docker compose down`
+```bash
+docker compose down -v
+```
 
-**Pour supprimmer les volumes (les données) et arrêter le programme sous Docker:**   
-Dans votre terminal, taper : ~/forum$ `docker compose down -v`
+Puis ouvrir `http://localhost:8080`.
+
+## Structure
+
+```text
+cmd/server/         point d'entrée HTTP
+database/schema.sql schéma SQLite
+internal/db/        ouverture et initialisation de la base
+internal/handlers/  logique HTTP
+internal/models/    structures de données
+static/             assets front
+templates/          templates HTML
+docs/               notes projet
+```
+
+## Base de données
+
+Le fichier SQLite utilisé par défaut est `forum.db`. Le schéma est chargé depuis `database/schema.sql` au démarrage du serveur.

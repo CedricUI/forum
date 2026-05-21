@@ -30,7 +30,7 @@ func (h *Handler) Createpost(w http.ResponseWriter, r *http.Request, categorie m
         if catErr != nil {
             fmt.Println("La catégorie existe déjà :", catErr)
         } else {
-            // ✅ Réassigner le résultat d'append
+            //  Réassigner le résultat d'append
             categorie.Categorie = append(categorie.Categorie, catID)
         }
     }
